@@ -22,6 +22,7 @@ A React Native SDK for integrating [HyperPay](https://www.hyperpay.com/) — a l
   - [Check Payment Status](#check-payment-status)
 - [Track Loading State](#track-loading-state)
 - [Supported Payment Brands](#supported-payment-brands)
+- [Supported Apple Pay Networks](#supported-apple-pay-networks-ios-only)
 - [Android Configuration](#android-configuration-optional)
 - [API Reference](#api-reference)
 - [TypeScript Types](#typescript-types)
@@ -81,7 +82,7 @@ HyperPay.init({
   merchantIdentifier: 'merchant.com.yourapp',      // Apple Pay merchant identifier (iOS only)
   mode: 'TestMode',                                // 'TestMode' | 'LiveMode'
   companyName: 'Your Company',                     // displayed in Apple Pay sheet (iOS only)
-  supportedNetworks: ['visa', 'masterCard'],        // Apple Pay supported networks (iOS only)
+  supportedNetworks: ['Visa', 'MasterCard'],        // Apple Pay supported networks (iOS only)
   currencyCode: 'SAR',                              // ISO 4217 currency code, Apple Pay only (iOS only)
 });
 ```
@@ -95,7 +96,7 @@ HyperPay.init({
 | `merchantIdentifier` | `string`                      | No       | Apple Pay merchant identifier registered in your Apple Developer account (iOS only) |
 | `mode`               | `'TestMode' \| 'LiveMode'`    | No       | Payment environment — defaults to `'TestMode'`                                |
 | `companyName`        | `string`                      | No       | Merchant name displayed in the Apple Pay sheet as "Pay `<companyName>`" (iOS only) |
-| `supportedNetworks`  | `SupportedNetworks[]`         | No       | Card networks accepted by Apple Pay (e.g. `'visa'`, `'masterCard'`, `'mada'`) (iOS only) |
+| `supportedNetworks`  | `SupportedNetworks[]`         | No       | Card networks accepted by Apple Pay (e.g. `'Visa'`, `'MasterCard'`, `'mada'`) — see [Supported Apple Pay Networks](#supported-apple-pay-networks-ios-only) (iOS only) |
 | `currencyCode`       | `string`                      | No       | ISO 4217 currency code (e.g. `'SAR'`, `'USD'`) used for Apple Pay (iOS only)   |
 
 ---
@@ -235,6 +236,52 @@ The `paymentBrand` field accepts any value from the `CardAccountBrands` type. Co
 | `MASTERDEBIT`   | Synchronous | Global                      |
 
 For the complete list of 40+ supported brands, see [CardAccountBrands.ts](lib/typescript/CardAccountBrands.ts).
+
+---
+
+## Supported Apple Pay Networks (iOS Only)
+
+The `supportedNetworks` config option accepts any value from the `SupportedNetworks` type. Matching is case-insensitive on the native side. A network is only honored if the shopper's device is running an iOS version that supports it — older devices simply ignore networks they don't support.
+
+| Network           | Minimum iOS | Notes                     |
+|-------------------|-------------|----------------------------|
+| `Visa`            | 8.0         | Global                     |
+| `MasterCard`      | 8.0         | Global                     |
+| `AmEx`            | 8.0         | Global                     |
+| `Discover`        | 9.0         | Global                     |
+| `ChinaUnionPay`   | 9.2         | China                      |
+| `Interac`         | 9.2         | Canada                     |
+| `PrivateLabel`    | 9.0         | —                          |
+| `JCB`             | 10.1        | Japan                      |
+| `Suica`           | 10.1        | Japan (transit)            |
+| `iD`              | 10.3        | Japan                      |
+| `QUICPay`         | 10.3        | Japan                      |
+| `CartesBancaires` | 11.2        | France                     |
+| `Maestro`         | 12.0        | Europe                     |
+| `Electron`        | 12.0        | Global                     |
+| `VPay`            | 12.0        | Europe                     |
+| `Eftpos`          | 12.0        | Australia                  |
+| `mada`            | 12.1.1      | Saudi Arabia (KSA)         |
+| `Elo`             | 12.1.1      | Brazil                     |
+| `Barcode`         | 14.0        | —                          |
+| `Girocard`        | 14.0        | Germany                    |
+| `Mir`             | 14.5        | Russia                     |
+| `WAON`            | 15.0        | Japan                      |
+| `Nanaco`          | 15.0        | Japan                      |
+| `Dankort`         | 15.1        | Denmark                    |
+| `Bancontact`      | 16.0        | Belgium                    |
+| `PostFinance`     | 16.4        | Switzerland                |
+| `PagoBancomat`    | 17.0        | Italy                      |
+| `Tmoney`          | 17.0        | South Korea                |
+| `Meeza`           | 17.4        | Egypt                      |
+| `NAPAS`           | 17.5        | Vietnam                    |
+| `BankAxept`       | 17.5        | Norway                     |
+| `Himyan`          | 18.4        | —                          |
+| `Jaywan`          | 18.4        | United Arab Emirates       |
+| `MyDebit`         | 26.0        | Malaysia                   |
+| `Conecs`          | 26.2        | France                     |
+
+For the full type definition, see [SupportedNetworks.d.ts](lib/typescript/SupportedNetworks.d.ts).
 
 ---
 

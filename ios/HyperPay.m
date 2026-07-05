@@ -1,6 +1,7 @@
 
 #import <Foundation/Foundation.h>
 #import "HyperPay.h"
+#import "HyperPaySupportedNetworks.h"
 #import <React/RCTLog.h>
 
 @interface HyperPay ()
@@ -128,12 +129,7 @@ RCT_EXPORT_METHOD(applePay:(NSDictionary*)params resolver:(RCTPromiseResolveBloc
         NSArray *rawNetworks = [params valueForKey:@"supportedNetworks"] ?: supportedNetworks;
         if (rawNetworks.count > 0 && [rawNetworks[0] isKindOfClass:[NSString class]]) {
             NSMutableArray *mapped = [NSMutableArray array];
-            NSDictionary *networkMap = @{
-                @"visa":       PKPaymentNetworkVisa,
-                @"mastercard": PKPaymentNetworkMasterCard,
-                @"amex":       PKPaymentNetworkAmex,
-                @"mada":       PKPaymentNetworkMada,
-            };
+            NSDictionary<NSString *, PKPaymentNetwork> *networkMap = [HyperPaySupportedNetworks map];
             for (NSString *name in rawNetworks) {
                 PKPaymentNetwork net = networkMap[[name lowercaseString]];
                 if (net) [mapped addObject:net];
