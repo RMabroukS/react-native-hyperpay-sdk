@@ -42,7 +42,11 @@ export interface Config {
 export type ApplyPayParams = {
     checkoutID:string;
     companyName?:string;
-    amount?:string;
+    /**
+     * Payment amount. Accepts a string (e.g. "12.00") or number.
+     * @Platform IOS Only
+     */
+    amount?:string | number;
     /**
      * ISO 4217 currency code (e.g. "SAR", "USD") — overrides init value
      * @Platform IOS Only
@@ -80,6 +84,12 @@ export default class HyperPay {
        */
 
     static init(params: Config): Config
+
+    /**
+       * Returns whether Apple Pay can be submitted with the current merchant / network config.
+       * @Platform IOS Only
+       */
+    static isApplePayAvailable(): boolean
 
     /**
        * @param  {string} checkoutID

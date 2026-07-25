@@ -35,17 +35,20 @@ repositories {
     }
     google()
     mavenCentral()
+    flatDir {
+        dirs 'libs'
+    }
 }
 
 dependencies {
-
+  // Use files() so AGP 8+ can resolve local AARs without relying on flatDir name/ext lookups.
   if (project.gradle.startParameter.taskNames.any { it.toLowerCase().contains('release') }) {
-     implementation(name:'ipworks3ds_sdk_9625_deploy', ext:'aar')
+     implementation files('libs/ipworks3ds_sdk_9625_deploy.aar')
   }
   else {
-     implementation(name:'ipworks3ds_sdk_9625', ext:'aar')
+     implementation files('libs/ipworks3ds_sdk_9625.aar')
   }
-  implementation(name:'oppwa.mobile-7.11.0-release', ext:'aar')
+  implementation files('libs/oppwa.mobile-7.11.0-release.aar')
   implementation "androidx.appcompat:appcompat:1.7.0"
   implementation "androidx.lifecycle:lifecycle-extensions:2.2.0"
   implementation "androidx.browser:browser:1.8.0"
