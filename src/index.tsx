@@ -14,6 +14,10 @@ export function init(params: Config): Config {
   return HyperPaySDK.setup(params);
 }
 
+export function isApplePayAvailable(): boolean {
+  return HyperPaySDK.isApplePayAvailable?.() === true;
+}
+
 export function createPaymentTransaction(params: CreateTransactionParams, onProgress?: (isProgress: boolean) => void):
   Promise<CreateTransactionResponseType> {
   if (onProgress) {
@@ -46,6 +50,7 @@ const Hyperpay = {
   applePay,
   createPaymentTransaction,
   getPaymentStatus,
+  isApplePayAvailable,
 }
 export {
   useTransactionLoading
