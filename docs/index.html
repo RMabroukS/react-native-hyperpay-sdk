@@ -218,6 +218,62 @@ details.faq>div p{margin:0}
 .prog{display:flex;align-items:center;gap:14px;margin:6px 0 18px;font-size:14px;color:var(--mute)}
 .bar{flex:1;height:8px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--y)}
 @media(max-width:640px){.rm{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- motion ---------- */
+:root{interpolate-size:allow-keywords;--ease:cubic-bezier(.2,.75,.2,1)}
+.b,.cp,.ib,.search,.toplinks a,.nav a,.toc a,.quick button,.seg button,.pn a,details.faq,.row{transition:background-color .2s,color .2s,border-color .2s,box-shadow .25s,transform .2s var(--ease)}
+.b:active,.cp:active,.ib:active,.quick button:active{transform:scale(.97)}
+.b-y{box-shadow:0 0 0 0 #ffd84a00}.b-y:hover{box-shadow:0 8px 28px -8px #ffd84aa6;transform:translateY(-1px)}
+.top{transition:box-shadow .25s,background-color .25s}.top.sc{box-shadow:0 6px 24px -14px rgba(11,15,20,.35)}
+.rprog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--y);transform-origin:0 50%;transform:scaleX(0)}
+.card{overflow:hidden}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--y) 16%,transparent),transparent 60%)}
+.card:hover::after{opacity:1}
+.card .ic{transition:transform .35s var(--ease),background-color .2s}
+.card:hover .ic{transform:translateY(-2px) rotate(-4deg)}
+.step{transition:transform .3s var(--ease),box-shadow .3s,border-color .3s}
+.step:hover{transform:translateY(-3px)}
+.sic{transition:transform .35s var(--ease)}.step:hover .sic{transform:scale(1.06)}
+.ok{transition:color .3s,background-color .3s}
+.ok.pend{color:#f2c14e;background:#f2c14e1f}
+.ok.pend::before{width:9px;height:9px;background:none;border:2px solid currentColor;border-right-color:transparent;animation:spin .8s linear infinite}
+.receipt .code,.receipt .d{transition:opacity .25s}
+.receipt.swap .code,.receipt.swap .d{opacity:0}
+.receipt.pop{animation:pop .5s var(--ease)}
+#paybtn{transform-box:fill-box;transform-origin:center}
+.press #paybtn{animation:press .45s var(--ease)}
+dialog[open] .pal{animation:palin .22s var(--ease)}
+dialog[open]::backdrop{animation:fade .22s ease}
+details.faq::details-content{block-size:0;overflow:clip;transition:block-size .3s var(--ease),content-visibility .3s allow-discrete}
+details.faq[open]::details-content{block-size:auto}
+details.faq:hover{border-color:var(--line2)}
+.res .row{animation:rowin .35s var(--ease) both;animation-delay:calc(var(--i,0) * 28ms)}
+.cp.done{animation:pop .4s var(--ease)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pop{0%{transform:scale(.94)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
+@keyframes press{50%{transform:scale(.95)}}
+@keyframes palin{from{opacity:0;transform:translateY(-8px) scale(.98)}}
+@keyframes fade{from{opacity:0}}
+@keyframes rowin{from{opacity:0;transform:translateY(6px)}}
+@keyframes up{from{opacity:0;transform:translateY(22px)}}
+@keyframes rise{from{opacity:0;transform:translateY(40px) scale(.96)}}
+@keyframes floatin{from{opacity:0;transform:translateY(16px) scale(.94)}}
+@keyframes drift{50%{transform:translateY(-10px)}}
+@keyframes nudge{50%{background-position:62% 50%}}
+@keyframes glow{50%{opacity:.55;transform:scale(1.08)}}
+@media(prefers-reduced-motion:no-preference){
+ .hero-in>div:first-child>*{animation:up .8s var(--ease) both}
+ .hero-in>div:first-child>:nth-child(2){animation-delay:.08s}.hero-in>div:first-child>:nth-child(3){animation-delay:.16s}.hero-in>div:first-child>:nth-child(4){animation-delay:.24s}.hero-in>div:first-child>:nth-child(5){animation-delay:.32s}
+ .phone{animation:rise 1s .15s var(--ease) both,drift 7s 1.2s ease-in-out infinite}
+ .receipt{animation:floatin .7s .7s var(--ease) both}
+ .snip{animation:floatin .7s .95s var(--ease) both}
+ .hero::after{animation:glow 9s ease-in-out infinite}
+ .step:not(:last-child)::after{animation:nudge 1.8s ease-in-out infinite}
+ .js :is(.feat h2,.feat>p,.card,.flow-hd,.step,article .crumb,article h2,article h3,article>section>p,.cb,.tw,.co,.api,.lookup,.check li,details.faq,.chips,.prog,ol.num li,.seg,.pn a){opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease) var(--d,0ms),transform .7s var(--ease) var(--d,0ms),background-color .2s,border-color .2s,box-shadow .25s}
+ .js :is(.feat h2,.feat>p,.card,.flow-hd,.step,article .crumb,article h2,article h3,article>section>p,.cb,.tw,.co,.api,.lookup,.check li,details.faq,.chips,.prog,ol.num li,.seg,.pn a).in{opacity:1;transform:none}
+ .js .step.in:hover,.js .card.in:hover{transform:translateY(-3px)}
+}
+@media(prefers-reduced-motion:reduce){.ok.pend::before{animation:none}}
 footer{border-top:1px solid var(--line);background:var(--bg2)}
 footer .f{max-width:1280px;margin:0 auto;padding:36px max(4vw,16px);display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute)}
 footer .f a{color:var(--ink)}
@@ -241,6 +297,7 @@ dialog::backdrop{background:rgba(6,9,13,.55);backdrop-filter:blur(3px)}
  .stage{min-height:auto;padding:10px 0 0}.float{display:none}.phone{width:240px}.row{grid-template-columns:minmax(0,1fr) auto}.row>code{grid-column:1/-1}.pn{grid-template-columns:minmax(0,1fr)}.pn a:last-child{text-align:left}
  table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding:10px 14px;border-bottom:1px solid var(--line)}.stack tr:last-child{border-bottom:0}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-size:12.5px;font-weight:600}.stack td:empty{display:none}}
 </style>
+<script>document.documentElement.classList.add("js");addEventListener("error",()=>document.documentElement.classList.remove("js"));</script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -313,8 +370,8 @@ dialog::backdrop{background:rgba(6,9,13,.55);backdrop-filter:blur(3px)}
      <text x="30" y="390">Expiry</text><rect x="30" y="398" width="114" height="40" rx="10" fill="#fff" stroke="#e1e5ea"/><text x="44" y="423" font-family="Geist Mono,monospace" font-size="13" fill="#0b0f14">12 / 30</text>
      <text x="156" y="390">CVV</text><rect x="156" y="398" width="114" height="40" rx="10" fill="#fff" stroke="#ffd84a" stroke-width="2"/><text x="170" y="423" font-family="Geist Mono,monospace" font-size="13" fill="#0b0f14">•••</text>
     </g>
-    <rect x="30" y="466" width="240" height="50" rx="13" fill="#ffd84a"/>
-    <text x="150" y="496" text-anchor="middle" font-family="Geist,sans-serif" font-size="15" font-weight="700" fill="#0b0f14">Pay SAR 249.00</text>
+    <g id="paybtn"><rect x="30" y="466" width="240" height="50" rx="13" fill="#ffd84a"/>
+    <text x="150" y="496" text-anchor="middle" font-family="Geist,sans-serif" font-size="15" font-weight="700" fill="#0b0f14">Pay SAR 249.00</text></g>
     <rect x="30" y="528" width="240" height="50" rx="13" fill="#0b0f14"/>
     <path d="M118 548c1.6-.1 3 .9 3.8.9.8 0 2.2-1 3.9-.9 1.4.1 2.5.7 3.2 1.7-2.8 1.7-2.4 5.6.4 6.7-.6 1.5-1.3 3-2.4 4.1-1 .9-1.9 1-2.9.6-1.2-.5-2-.5-3.2 0-1.1.5-2 .4-2.9-.6-3.8-4.1-3.3-10.2-.1-12.5zM125 545.5c.1-1.6 1.4-3 3-3.1.2 1.7-1.4 3.2-3 3.1z" fill="#fff"/>
     <text x="134" y="559" font-family="Geist,sans-serif" font-size="15" font-weight="600" fill="#fff">Pay</text>
@@ -886,7 +943,7 @@ $$('pre[data-lang]').forEach(p=>{
 document.addEventListener('click',async e=>{
   const b=e.target.closest('[data-copy]');if(!b)return;
   const lab=b.querySelector('span');const set=t=>{if(lab)lab.textContent=t;else b.setAttribute('aria-label',t)};
-  const u=b.querySelector('use');try{await navigator.clipboard.writeText(b.dataset.copy);set('Copied');b.style.color='#45d38a';u&&u.setAttribute('href','#i-check');}
+  const u=b.querySelector('use');try{await navigator.clipboard.writeText(b.dataset.copy);set('Copied');b.style.color='#45d38a';b.classList.remove('done');void b.offsetWidth;b.classList.add('done');u&&u.setAttribute('href','#i-check');}
   catch(_){const c=b.closest('.cb,.inst').querySelector('code');const r=document.createRange();r.selectNodeContents(c);const s=getSelection();s.removeAllRanges();s.addRange(r);set('Selected');}
   setTimeout(()=>{set(lab?'Copy':'Copy install command');b.style.color='';u&&u.setAttribute('href','#i-copy');},1500);
 });
@@ -912,7 +969,7 @@ function run(){
   if(!v){res.innerHTML='<div class="muted">Type a code such as 000.000.000, or a word like “expired”.</div>';return;}
   const hits=data.codes.filter(c=>c[0].includes(v)||c[1].toLowerCase().includes(v)).slice(0,40);
   if(!hits.length){res.innerHTML='<div class="row"><code>'+esc(q.value.trim())+'</code><div>This status code is invalid<small>Returned for any code not in the table</small></div><span class="pill s-error">error</span></div>';return;}
-  res.innerHTML=hits.map(c=>'<div class="row"><code>'+esc(c[0])+'</code><div>'+esc(c[1])+'<small>'+esc(nice(data.groups[c[3]]||''))+'</small></div><span class="pill s-'+esc(c[2])+'">'+esc(c[2])+'</span></div>').join('')+(hits.length===40?'<div class="muted">First 40 matches — refine your search.</div>':'');
+  res.innerHTML=hits.map((c,i)=>'<div class="row" style="--i:'+Math.min(i,14)+'"><code>'+esc(c[0])+'</code><div>'+esc(c[1])+'<small>'+esc(nice(data.groups[c[3]]||''))+'</small></div><span class="pill s-'+esc(c[2])+'">'+esc(c[2])+'</span></div>').join('')+(hits.length===40?'<div class="muted">First 40 matches — refine your search.</div>':'');
 }
 q.addEventListener('input',run);run();
 // toc + scrollspy
@@ -946,6 +1003,25 @@ pq.addEventListener('keydown',e=>{
 });
 pl.addEventListener('click',e=>{if(e.target.closest('a'))pal.close()});
 pal.addEventListener('click',e=>{if(e.target===pal)pal.close()});
+// ---------- motion ----------
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const RV='.feat h2,.feat>p,.card,.flow-hd,.step,article .crumb,article h2,article h3,article>section>p,.cb,.tw,.co,.api,.lookup,.check li,details.faq,.chips,.prog,ol.num li,.seg,.pn a';
+const rvEls=$$(RV);
+rvEls.forEach(el=>{const sib=[...el.parentElement.children].filter(x=>x.matches(RV));const i=sib.indexOf(el);if(el.matches('.card,.step,.check li,details.faq,ol.num li,.pn a'))el.style.setProperty('--d',(i%6)*70+'ms');});
+if(still||!('IntersectionObserver' in window)){rvEls.forEach(el=>el.classList.add('in'));}
+else{const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target);}}),{rootMargin:'0px 0px -8% 0px',threshold:.06});rvEls.forEach(el=>rio.observe(el));
+ addEventListener('hashchange',()=>{const s=document.getElementById(location.hash.slice(1));if(s)s.querySelectorAll(RV).forEach(el=>el.classList.add('in'));});}
+// header shadow + reading progress
+const top=$('.top');const bar=document.createElement('div');bar.className='rprog';top.appendChild(bar);
+let tick=false;addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{const h=document.documentElement;const p=h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight);bar.style.transform='scaleX('+p.toFixed(4)+')';top.classList.toggle('sc',h.scrollTop>8);tick=false;});},{passive:true});
+// card spotlight
+$$('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px');}));
+// live payment loop in hero
+const rc=$('.receipt'),pill=rc&&rc.querySelector('.ok'),rcode=rc&&rc.querySelector('.code'),rdesc=rc&&rc.querySelector('.d'),stage=$('.phone');
+function setR(code,desc,label,pend){rc.classList.add('swap');setTimeout(()=>{rcode.textContent=code;rdesc.textContent=desc;pill.textContent=label;pill.classList.toggle('pend',pend);rc.classList.remove('swap');},220);}
+function cycle(){if(!rc||document.hidden)return;stage.classList.remove('press');void stage.getBoundingClientRect();stage.classList.add('press');setR('000.200.000','Transaction pending','processing',true);setTimeout(()=>{setR('000.000.000','Transaction succeeded','successfully',false);rc.classList.remove('pop');void rc.offsetWidth;rc.classList.add('pop');},1900);}
+if(rc&&!still){setTimeout(()=>{cycle();setInterval(cycle,7000);},1800);}
+
 }
 </script>
 </body>
