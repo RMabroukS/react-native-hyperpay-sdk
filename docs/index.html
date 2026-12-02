@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>react-native-hyperpay-sdk Docs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a polished, product-grade developer manual — calm, exact, confident.
+   IDEA: a checkout counter: the phone, the card, the stamped receipt.
+   PICTURE: an app checkout screen on a phone with the receipt and the code that produced it floating beside it.
+   COLOUR and TYPE: ink #0b0f14 hero, white docs, slate support, one warm-yellow accent #ffd84a; Geist + Geist Mono.
+   LAYOUT: dark hero + feature grid, then three-column docs (nav · article · on this page) with a ⌘K search. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0b0f14);--bg2:light-dark(#f7f8fa,#11161d);--ink:light-dark(#0b0f14,#e9edf2);--mute:light-dark(#5a6573,#94a0ae);
+ --line:light-dark(#e6e9ee,#1f2731);--line2:light-dark(#d5dae1,#2a3440);--y:#ffd84a;--y2:#ffe788;--yd:light-dark(#8a6a00,#ffd84a);
+ --link:light-dark(#0a58ca,#8ab8ff);--ok:light-dark(#0f7b45,#45d38a);--pend:light-dark(#9a6a00,#f2c14e);--bad:light-dark(#c0261a,#ff7d70);
+ --code:#0b1016;--codeh:#0f151d;--codeline:#1c2530;--r:14px;--sh:0 1px 2px rgba(11,15,20,.05),0 8px 24px -12px rgba(11,15,20,.12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Geist,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:3px}
+code,pre,kbd,.mono{font-family:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+:not(pre)>code{font-size:.86em;background:var(--bg2);border:1px solid var(--line);padding:.1em .4em;border-radius:6px;overflow-wrap:anywhere}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:6px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:40;height:64px;display:flex;align-items:center;gap:14px;padding:0 max(3vw,16px);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:700;font-size:15px;letter-spacing:-.01em;white-space:nowrap}
+.brand:hover{text-decoration:none}
+.brand .v{font:500 11.5px "Geist Mono";color:var(--mute);border:1px solid var(--line2);border-radius:99px;padding:1px 8px}
+.search{margin-left:auto;display:flex;align-items:center;gap:10px;width:min(320px,34vw);height:40px;padding:0 10px 0 12px;border:1px solid var(--line2);border-radius:10px;background:var(--bg2);color:var(--mute);cursor:pointer;font-size:14px}
+.search span{flex:1;text-align:left}
+kbd{font-size:11px;border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:var(--bg);color:var(--mute)}
+.toplinks{display:flex;gap:2px}
+.toplinks a{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 12px;border-radius:9px;color:var(--ink);font-weight:500;font-size:14px}
+.toplinks a:hover{background:var(--bg2);text-decoration:none}
+.menu{display:none;height:40px;width:40px;border:1px solid var(--line2);border-radius:10px;background:var(--bg);cursor:pointer}
+
+/* hero */
+.hero{position:relative;background:#0b0f14;color:#e9edf2;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse 70% 80% at 70% 40%,#000 30%,transparent 75%)}
+.hero::after{content:"";position:absolute;z-index:-1;width:620px;height:620px;right:-120px;top:-160px;background:radial-gradient(circle,#ffd84a2e,transparent 62%)}
+.hero-in{max-width:1280px;margin:0 auto;padding:clamp(48px,7vw,96px) max(4vw,16px) clamp(48px,6vw,80px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:#c9d2dc;border:1px solid #ffffff1f;background:#ffffff08;border-radius:99px;padding:5px 12px 5px 6px;margin-bottom:22px}
+.tag b{background:var(--y);color:#0b0f14;font-weight:700;font-size:11.5px;border-radius:99px;padding:1px 8px}
+.hero h1{font-size:clamp(38px,5.4vw,64px);line-height:1.02;letter-spacing:-.035em;margin:0 0 20px;font-weight:700;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--y)}
+.hero .lead{font-size:clamp(16.5px,1.5vw,19px);line-height:1.6;color:#aab5c2;max-width:54ch;margin:0 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
+.b{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:11px;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer}
+.b:hover{text-decoration:none}
+.b-y{background:var(--y);color:#0b0f14}.b-y:hover{background:var(--y2)}
+.b-g{border-color:#ffffff26;color:#fff;background:#ffffff0a}.b-g:hover{background:#ffffff14}
+.inst{display:flex;align-items:center;gap:10px;max-width:460px;height:50px;padding:0 6px 0 16px;border:1px solid #ffffff1f;border-radius:12px;background:#ffffff08;font:500 14.5px "Geist Mono"}
+.inst .p{color:var(--y)}.inst code{background:none;border:0;padding:0;color:#e9edf2;flex:1;font-size:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:9px;border:0;background:transparent;color:#aab5c2;cursor:pointer}
+.ib:hover{background:#ffffff14;color:#fff}
+.stage{position:relative;display:grid;place-items:center start;min-height:560px;padding-left:clamp(0px,3vw,40px)}
+.phone{width:280px;filter:drop-shadow(0 40px 60px rgba(0,0,0,.55))}
+.float{position:absolute;border-radius:14px;background:#121922f2;border:1px solid #ffffff1a;box-shadow:0 20px 40px -10px rgba(0,0,0,.6);backdrop-filter:blur(8px)}
+.receipt{right:0;top:96px;width:226px;padding:14px 16px}
+.receipt .h{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#94a0ae;margin-bottom:8px}
+.receipt .code{font:600 18px "Geist Mono";color:#fff;letter-spacing:.02em}
+.receipt .d{font-size:12.5px;color:#aab5c2;margin-top:2px}
+.ok{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:#45d38a;background:#45d38a1a;border-radius:99px;padding:2px 9px}
+.ok::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.snip{right:0;bottom:64px;width:236px;padding:12px 14px;font:12.5px/1.7 "Geist Mono";color:#c9d2dc}
+.snip .k{color:#ff9ac1}.snip .f{color:#9ef0b8}.snip .s{color:#ffd84a}.snip .m{color:#6e7f90}
+@media(prefers-reduced-motion:no-preference){.receipt{animation:bob 6s ease-in-out infinite}}
+@keyframes bob{50%{transform:translateY(-8px)}}
+
+/* features */
+.feat{max-width:1280px;margin:0 auto;padding:clamp(40px,5vw,72px) max(4vw,16px) 8px}
+.feat h2{font-size:clamp(26px,2.8vw,36px);letter-spacing:-.025em;line-height:1.1;margin:0 0 8px}
+.feat>p{color:var(--mute);margin:0 0 28px;max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{display:block;position:relative;border:1px solid var(--line);border-radius:var(--r);padding:22px;background:var(--bg);box-shadow:var(--sh);color:var(--ink);transition:border-color .2s,transform .2s}
+.card:hover{text-decoration:none;border-color:var(--line2);transform:translateY(-2px)}
+.card .ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--bg2);border:1px solid var(--line);margin-bottom:14px}
+.card h3{margin:0 0 4px;font-size:16.5px;letter-spacing:-.01em}
+.card p{margin:0;font-size:14.5px;color:var(--mute);line-height:1.55}
+.card.hl .ic{background:var(--y);border-color:var(--y)}
+.flow{max-width:1280px;margin:0 auto;padding:24px max(4vw,16px) clamp(48px,6vw,80px)}
+.flow-hd{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 32px;margin-bottom:24px}
+.flow-hd h2{font-size:clamp(24px,2.4vw,30px);letter-spacing:-.025em;line-height:1.1;margin:0}
+.flow-hd p{margin:0;color:var(--mute);max-width:52ch}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.step{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;background:var(--bg);padding:22px;box-shadow:var(--sh);counter-increment:st}
+.step:not(:last-child)::after{content:"";position:absolute;z-index:2;top:39px;right:-25px;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a0ae' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7'/%3E%3C/svg%3E") center/14px no-repeat}
+.st{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+.sic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--bg2);border:1px solid var(--line);color:var(--ink)}
+.step .who{font-size:12px;font-weight:600;color:var(--mute);background:var(--bg2);border:1px solid var(--line);border-radius:99px;padding:2px 10px;white-space:nowrap}
+.step .who::before{content:"Step " counter(st) " · ";color:var(--ink)}
+.steps{counter-reset:st}
+.step h3{margin:0 0 6px;font-size:16.5px;letter-spacing:-.01em}
+.step p{margin:0 0 18px;font-size:14.5px;line-height:1.55;color:var(--mute)}
+.step p code{font-size:.84em}
+.call{margin-top:auto;font:500 12.5px "Geist Mono";color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:9px;padding:8px 10px;overflow-wrap:anywhere}
+.call b{display:block;font-size:11px;font-weight:600;color:var(--ok);margin-bottom:2px}
+.step.key{border-color:color-mix(in srgb,var(--y) 70%,var(--line));box-shadow:0 0 0 4px color-mix(in srgb,var(--y) 22%,transparent),var(--sh)}
+.step.key .sic{background:var(--y);border-color:var(--y);color:#0b0f14}
+.step.key .call{background:#0b0f14;color:var(--y);border-color:#0b0f14}
+
+/* docs layout */
+.docs{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:240px minmax(0,1fr) 200px;gap:clamp(24px,3.5vw,56px);padding:0 max(4vw,16px);border-top:1px solid var(--line)}
+.nav{position:sticky;top:64px;align-self:start;height:calc(100vh - 64px);overflow:auto;padding:28px 8px 40px 0;font-size:14px;scrollbar-width:thin}
+.nav h4{font-size:12.5px;font-weight:600;color:var(--ink);margin:22px 0 6px 10px}
+.nav h4:first-child{margin-top:0}
+.nav a{display:block;color:var(--mute);padding:6px 10px;border-radius:8px;line-height:1.4}
+.nav a:hover{color:var(--ink);background:var(--bg2);text-decoration:none}
+.nav a.on{color:var(--ink);background:var(--bg2);font-weight:600;box-shadow:inset 2px 0 0 var(--y)}
+article{padding:40px 0 64px;max-width:780px}
+article section{padding:8px 0 36px}
+article section+section{border-top:1px solid var(--line);padding-top:36px}
+.crumb{font-size:13px;color:var(--yd);font-weight:600;margin-bottom:6px}
+article h2{font-size:clamp(26px,2.6vw,32px);letter-spacing:-.025em;line-height:1.15;margin:0 0 12px;scroll-margin-top:84px}
+article h3{font-size:18px;letter-spacing:-.01em;margin:30px 0 8px}
+article p,article li{color:color-mix(in srgb,var(--ink) 86%,var(--mute))}
+article p{margin:0 0 14px;max-width:70ch}
+.hash{opacity:0;color:var(--mute);margin-left:8px;font-weight:400}h2:hover .hash,h3:hover .hash{opacity:1;text-decoration:none}
+.toc{position:sticky;top:64px;align-self:start;padding:40px 0;font-size:13px}
+.toc b{display:block;font-size:12.5px;margin-bottom:10px}
+.toc a{display:block;color:var(--mute);padding:4px 0 4px 12px;border-left:1px solid var(--line);line-height:1.4}
+.toc a.on{color:var(--ink);border-left-color:var(--y);font-weight:500}
+.toc a:hover{color:var(--ink);text-decoration:none}
+.toc .gh{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:6px}
+.toc .gh a{border:0;padding:0}
+
+/* code */
+.cb{margin:16px 0 20px;border-radius:12px;background:var(--code);border:1px solid var(--codeline);overflow:hidden;box-shadow:var(--sh)}
+.cb-h{display:flex;align-items:center;gap:10px;height:42px;padding:0 6px 0 14px;background:var(--codeh);border-bottom:1px solid var(--codeline);font:500 12.5px "Geist Mono";color:#8593a3}
+.cb-h .dots{display:flex;gap:6px;margin-right:4px}.cb-h .dots i{width:10px;height:10px;border-radius:50%;background:#26313d}
+.cb-h .fn{flex:1}
+.cp{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border-radius:7px;border:0;background:transparent;color:#a9b5c3;cursor:pointer;font:500 12px Geist}
+.cp:hover{background:#1c2633;color:#fff}
+.cb pre{scrollbar-width:thin;scrollbar-color:#2a3440 transparent;margin:0;padding:16px 18px;font-size:13.5px;line-height:1.7;overflow-x:auto;color:#d9e1ea;tab-size:2}
+.t-k{color:#ff9ac1}.t-s{color:#ffd84a}.t-c{color:#647587;font-style:italic}.t-n{color:#8fd3ff}.t-f{color:#9ef0b8}.t-t{color:#c4a7ff}
+.seg{display:inline-flex;gap:2px;padding:3px;border-radius:10px;background:var(--bg2);border:1px solid var(--line);margin-top:6px}
+.seg button{height:32px;padding:0 14px;border-radius:7px;border:0;background:transparent;font-weight:500;font-size:13.5px;color:var(--mute);cursor:pointer}
+.seg button[aria-selected=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.seg+.panes .cb{margin-top:10px}
+
+/* callouts, tables */
+.co{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;border-radius:12px;padding:14px 16px;margin:18px 0;border:1px solid var(--line);background:var(--bg2);font-size:15px;line-height:1.6}
+.co svg{margin-top:2px}
+.co p{margin:0}.co b{color:var(--ink)}
+.co.warn{background:color-mix(in srgb,var(--y) 12%,var(--bg));border-color:color-mix(in srgb,var(--y) 45%,var(--line))}
+.co.tip{background:color-mix(in srgb,var(--ok) 8%,var(--bg));border-color:color-mix(in srgb,var(--ok) 30%,var(--line))}
+.tw{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:14px 0 22px}
+.tw.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;font-weight:600;font-size:13px;color:var(--mute);background:var(--bg2);padding:10px 14px;border-bottom:1px solid var(--line)}
+td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.55}
+tr:last-child td{border-bottom:0}
+td code{white-space:nowrap}
+td:first-child .r,td:first-child .o{display:table;margin:6px 0 0}
+.tw table:not(#x) td:last-child{width:48%}
+td:nth-child(2) code{white-space:normal}
+.r{font:600 11px Geist;color:#0b0f14;background:var(--y);padding:1px 7px;border-radius:99px;white-space:nowrap;margin-left:6px}
+.o{font:500 11px Geist;color:var(--mute);border:1px solid var(--line2);padding:0 7px;border-radius:99px;white-space:nowrap;margin-left:6px}
+.pill{display:inline-flex;align-items:center;gap:6px;font:600 12px Geist;padding:2px 10px;border-radius:99px;white-space:nowrap;background:color-mix(in srgb,currentColor 12%,transparent)}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.s-successfully{color:var(--ok)}.s-pending{color:var(--pend)}.s-rejected,.s-error{color:var(--bad)}.s-Chargeback{color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 20px}
+.chips code{font-size:12.5px;padding:5px 10px;border-radius:8px;background:var(--bg)}
+.chips code.pop{background:var(--y);border-color:var(--y);color:#0b0f14;font-weight:600}
+ol.num{counter-reset:n;list-style:none;padding:0;margin:14px 0}
+ol.num li{counter-increment:n;position:relative;padding-left:40px;margin:10px 0}
+ol.num li::before{content:counter(n);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:var(--bg2);border:1px solid var(--line2);font:600 12.5px "Geist Mono"}
+
+/* API */
+.api{border:1px solid var(--line);border-radius:var(--r);margin:16px 0;overflow:hidden;box-shadow:var(--sh)}
+.api-h{padding:14px 18px;background:var(--bg2);border-bottom:1px solid var(--line);font:500 14px/1.6 "Geist Mono";overflow-wrap:anywhere}
+.api-h b{color:var(--yd);font-weight:600}
+.api-b{padding:14px 18px 4px}
+.api-b p{font-size:15px}
+.api .tw{margin:4px 0 14px}
+
+/* lookup */
+.lookup{border:1px solid var(--line);border-radius:var(--r);background:var(--bg2);padding:18px;margin:16px 0;box-shadow:var(--sh)}
+.field{display:flex;align-items:center;gap:10px;height:50px;padding:0 14px;border:1px solid var(--line2);border-radius:11px;background:var(--bg)}
+.field:focus-within{border-color:var(--link);box-shadow:0 0 0 3px color-mix(in srgb,var(--link) 18%,transparent)}
+.field input{flex:1;border:0;outline:0;background:transparent;color:var(--ink);font:500 16px "Geist Mono";height:100%}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.quick button{height:32px;padding:0 11px;border-radius:8px;border:1px solid var(--line2);background:var(--bg);cursor:pointer;font:500 12.5px "Geist Mono";color:var(--mute)}
+.quick button:hover{color:var(--ink);border-color:var(--mute)}
+.res{display:grid;gap:8px;margin-top:12px;max-height:380px;overflow:auto;padding-right:2px}
+.row{display:grid;grid-template-columns:118px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 14px;font-size:14px}
+.row code{background:none;border:0;padding:0;font-size:13px;font-weight:600;white-space:nowrap}
+.row small{display:block;color:var(--mute);font-size:12.5px}
+.muted{color:var(--mute);font-size:13.5px;padding:4px 2px}
+.check{list-style:none;padding:0;margin:14px 0;display:grid;gap:10px}
+.check li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.check li::before{content:"";width:22px;height:22px;border-radius:7px;background:var(--y) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%230b0f14' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+details.faq{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:var(--bg)}
+details.faq summary{cursor:pointer;padding:14px 16px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details.faq summary::after{content:"";flex:none;width:18px;height:18px;margin-top:3px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a0ae' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/18px no-repeat;transition:transform .2s}
+details.faq[open] summary::after{transform:rotate(180deg)}
+details.faq>div{padding:0 16px 14px;color:var(--mute)}
+details.faq>div p{margin:0}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+.pn a{border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--ink)}
+.pn a:hover{border-color:var(--line2);text-decoration:none}
+.pn small{display:block;color:var(--mute);font-size:12.5px}
+.pn a:last-child{text-align:right}
+
+.rm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 22px}
+.rm .card{padding:18px;box-shadow:none}
+.rm .card h3{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15.5px}
+.todo{display:inline-flex;align-items:center;gap:6px;font:600 11.5px Geist;color:var(--mute);border:1px dashed var(--line2);border-radius:99px;padding:1px 9px;white-space:nowrap}
+.todo::before{content:"";width:9px;height:9px;border-radius:3px;border:1.5px solid currentColor}
+.prog{display:flex;align-items:center;gap:14px;margin:6px 0 18px;font-size:14px;color:var(--mute)}
+.bar{flex:1;height:8px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--y)}
+@media(max-width:640px){.rm{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:1px solid var(--line);background:var(--bg2)}
+footer .f{max-width:1280px;margin:0 auto;padding:36px max(4vw,16px);display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute)}
+footer .f a{color:var(--ink)}
+
+/* palette */
+dialog{border:0;padding:0;background:transparent;width:min(620px,94vw);margin-top:12vh;color:var(--ink)}
+dialog::backdrop{background:rgba(6,9,13,.55);backdrop-filter:blur(3px)}
+.pal{background:var(--bg);border:1px solid var(--line2);border-radius:16px;overflow:hidden;box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+.pal .field{border:0;border-bottom:1px solid var(--line);border-radius:0;height:56px}
+.pal ul{list-style:none;margin:0;padding:8px;max-height:52vh;overflow:auto}
+.pal li a{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:9px;color:var(--ink)}
+.pal li a small{color:var(--mute)}
+.pal li a.sel,.pal li a:hover{background:var(--bg2);text-decoration:none}
+.pal .ft{display:flex;gap:14px;padding:10px 14px;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}
+
+@media(max-width:1180px){.docs{grid-template-columns:220px minmax(0,1fr)}.toc{display:none}}
+@media(max-width:960px){.hero-in{grid-template-columns:minmax(0,1fr)}.stage{min-height:560px;place-items:center;padding:0}.receipt{right:max(0px,calc(50% - 330px))}.snip{right:auto;left:max(0px,calc(50% - 330px))}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.step:nth-child(2)::after{display:none}
+ .docs{grid-template-columns:minmax(0,1fr)}.nav{position:fixed;z-index:35;top:64px;left:0;width:min(300px,86vw);background:var(--bg);border-right:1px solid var(--line);padding:20px 16px 40px;transform:translateX(-105%);transition:transform .25s}.nav.open{transform:none;box-shadow:20px 0 60px rgba(0,0,0,.25)}.menu{display:inline-grid;place-items:center}.toplinks a.hm{display:none}}
+@media(max-width:640px){.search span,.search kbd{display:none}.search{width:40px;padding:0;justify-content:center;margin-left:auto}.toplinks{display:none}.brand .v{display:none}
+ .grid,.steps{grid-template-columns:minmax(0,1fr)}.step:not(:last-child)::after{top:auto;bottom:-25px;right:calc(50% - 13px);transform:rotate(90deg)}.step:nth-child(2)::after{display:block}
+ .stage{min-height:auto;padding:10px 0 0}.float{display:none}.phone{width:240px}.row{grid-template-columns:minmax(0,1fr) auto}.row>code{grid-column:1/-1}.pn{grid-template-columns:minmax(0,1fr)}.pn a:last-child{text-align:left}
+ table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding:10px 14px;border-bottom:1px solid var(--line)}.stack tr:last-child{border-bottom:0}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-size:12.5px;font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol>
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /></symbol>
+<symbol id="i-tip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /> <path d="M9 18h6" /> <path d="M10 22h4" /></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+<symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2" /> <line x1="2" x2="22" y1="10" y2="10" /> <path d="M6 14h2" /></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></symbol>
+<symbol id="i-receipt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 16H8" /> <path d="M14 8H8" /> <path d="M16 12H8" /> <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /></symbol>
+<symbol id="i-timer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="10" x2="14" y1="2" y2="2" /> <line x1="12" x2="15" y1="14" y2="11" /> <circle cx="12" cy="14" r="8" /></symbol>
+<symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2" /> <rect width="20" height="8" x="2" y="14" rx="2" ry="2" /> <line x1="6" x2="6.01" y1="6" y2="6" /> <line x1="6" x2="6.01" y1="18" y2="18" /></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /> <path d="M12 18h.01" /></symbol>
+<symbol id="i-bank" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18v-7" /> <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" /> <path d="M14 18v-7" /> <path d="M18 18v-7" /> <path d="M3 22h18" /> <path d="M6 18v-7" /></symbol>
+<symbol id="i-verified" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" /> <path d="m16 9-5.5 5.5L8 12" /></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></symbol>
+<symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+<symbol id="i-npm" viewBox="0 0 24 24"><path fill="currentColor" d="M1.763 0C.786 0 0 .786 0 1.763v20.474C0 23.214.786 24 1.763 24h20.474c.977 0 1.763-.786 1.763-1.763V1.763C24 .786 23.214 0 22.237 0zM5.13 5.323l13.837.019-.009 13.836h-3.464l.01-10.382h-3.456L12.04 19.17H5.113z"/></symbol>
+<symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></symbol>
+<symbol id="i-ts" viewBox="0 0 24 24"><path fill="currentColor" d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z"/></symbol>
+</svg>
+
+<header class="top">
+ <button class="menu" id="menu" aria-label="Open navigation" aria-expanded="false"><svg width="18" height="18"><use href="#i-menu"/></svg></button>
+ <a class="brand" href="#top">
+  <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x=".5" y=".5" width="27" height="27" rx="7.5" fill="#0b0f14" stroke="#2a3440"/><rect x="5.5" y="8.5" width="17" height="11" rx="2.5" fill="#ffd84a"/><rect x="5.5" y="11" width="17" height="2.4" fill="#0b0f14"/><rect x="8" y="15.5" width="5" height="1.8" rx=".9" fill="#0b0f14"/></svg>
+  hyperpay-sdk <span class="v">v1.0.8</span>
+ </a>
+ <button class="search" id="openSearch" aria-label="Search docs"><svg width="16" height="16"><use href="#i-search"/></svg><span>Search docs…</span><kbd>⌘K</kbd></button>
+ <nav class="toplinks" aria-label="External">
+  <a class="hm" href="https://www.npmjs.com/package/react-native-hyperpay-sdk"><svg width="22" height="22" style="color:#cb3837"><use href="#i-npm"/></svg>npm</a>
+  <a href="https://github.com/RMabroukS/react-native-hyperpay-sdk"><svg width="17" height="17"><use href="#i-gh"/></svg>GitHub</a>
+ </nav>
+</header>
+
+<div class="hero" id="top">
+ <div class="hero-in">
+  <div>
+   <span class="tag"><b>New</b> v1.0.8 · Apple Pay networks up to iOS 26</span>
+   <h1>Accept HyperPay payments in <em>React Native</em></h1>
+   <p class="lead">A native bridge to the official HyperPay mobile SDK. Charge VISA, Mastercard, MADA, AMEX and 40+ card brands, take Apple Pay, handle 3-D Secure, and turn every result code into a clear status — fully typed.</p>
+   <div class="cta">
+    <a class="b b-y" href="#quick-start">Get started <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
+    <a class="b b-g" href="https://github.com/RMabroukS/react-native-hyperpay-sdk"><svg width="17" height="17"><use href="#i-gh"/></svg> View on GitHub</a>
+   </div>
+   <div class="inst"><span class="p">$</span><code>npm install react-native-hyperpay-sdk</code><button class="ib" data-copy="npm install react-native-hyperpay-sdk" aria-label="Copy install command"><svg width="17" height="17"><use href="#i-copy"/></svg></button></div>
+  </div>
+  <div class="stage" aria-hidden="true">
+   <svg class="phone" viewBox="0 0 300 610">
+    <defs><linearGradient id="cardg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d2733"/><stop offset="1" stop-color="#0b0f14"/></linearGradient></defs>
+    <rect x="2" y="2" width="296" height="606" rx="46" fill="#1a212b" stroke="#2c3743" stroke-width="2"/>
+    <rect x="12" y="12" width="276" height="586" rx="37" fill="#f6f7f9"/>
+    <rect x="112" y="24" width="76" height="22" rx="11" fill="#0b0f14"/>
+    <text x="30" y="40" font-family="Geist,sans-serif" font-size="12" font-weight="600" fill="#0b0f14">9:41</text>
+    <text x="30" y="88" font-family="Geist,sans-serif" font-size="13" fill="#5a6573">Checkout</text>
+    <text x="30" y="118" font-family="Geist,sans-serif" font-size="28" font-weight="700" fill="#0b0f14">SAR 249.00</text>
+    <rect x="30" y="140" width="240" height="146" rx="16" fill="url(#cardg)"/>
+    <rect x="48" y="162" width="34" height="26" rx="5" fill="#ffd84a"/><path d="M48 175h34M60 162v26M70 162v26" stroke="#c9a52a" stroke-width="1"/>
+    <text x="48" y="232" font-family="Geist Mono,monospace" font-size="15" fill="#e9edf2" letter-spacing="1.5">4464 0400 •••• 0007</text>
+    <text x="48" y="266" font-family="Geist,sans-serif" font-size="10.5" fill="#94a0ae">SARA AHMED</text>
+    <text x="196" y="266" font-family="Geist Mono,monospace" font-size="10.5" fill="#94a0ae">12/30</text>
+    <text x="226" y="178" font-family="Geist,sans-serif" font-size="13" font-weight="700" fill="#fff">mada</text>
+    <g font-family="Geist,sans-serif" font-size="11" fill="#5a6573">
+     <text x="30" y="318">Card number</text><rect x="30" y="326" width="240" height="40" rx="10" fill="#fff" stroke="#e1e5ea"/><text x="44" y="351" font-family="Geist Mono,monospace" font-size="13" fill="#0b0f14">4464 0400 0000 0007</text>
+     <text x="30" y="390">Expiry</text><rect x="30" y="398" width="114" height="40" rx="10" fill="#fff" stroke="#e1e5ea"/><text x="44" y="423" font-family="Geist Mono,monospace" font-size="13" fill="#0b0f14">12 / 30</text>
+     <text x="156" y="390">CVV</text><rect x="156" y="398" width="114" height="40" rx="10" fill="#fff" stroke="#ffd84a" stroke-width="2"/><text x="170" y="423" font-family="Geist Mono,monospace" font-size="13" fill="#0b0f14">•••</text>
+    </g>
+    <rect x="30" y="466" width="240" height="50" rx="13" fill="#ffd84a"/>
+    <text x="150" y="496" text-anchor="middle" font-family="Geist,sans-serif" font-size="15" font-weight="700" fill="#0b0f14">Pay SAR 249.00</text>
+    <rect x="30" y="528" width="240" height="50" rx="13" fill="#0b0f14"/>
+    <path d="M118 548c1.6-.1 3 .9 3.8.9.8 0 2.2-1 3.9-.9 1.4.1 2.5.7 3.2 1.7-2.8 1.7-2.4 5.6.4 6.7-.6 1.5-1.3 3-2.4 4.1-1 .9-1.9 1-2.9.6-1.2-.5-2-.5-3.2 0-1.1.5-2 .4-2.9-.6-3.8-4.1-3.3-10.2-.1-12.5zM125 545.5c.1-1.6 1.4-3 3-3.1.2 1.7-1.4 3.2-3 3.1z" fill="#fff"/>
+    <text x="134" y="559" font-family="Geist,sans-serif" font-size="15" font-weight="600" fill="#fff">Pay</text>
+   </svg>
+   <div class="float receipt">
+    <div class="h"><span>Payment result</span><span class="ok">successfully</span></div>
+    <div class="code">000.000.000</div>
+    <div class="d">Transaction succeeded</div>
+   </div>
+   <div class="float snip"><span class="k">await</span> HyperPay<br>&nbsp;&nbsp;.<span class="f">createPaymentTransaction</span>({<br>&nbsp;&nbsp;paymentBrand: <span class="s">'MADA'</span>,<br>&nbsp;&nbsp;checkoutID,<br>&nbsp;&nbsp;<span class="m">…card</span><br>})</div>
+  </div>
+ </div>
+</div>
+
+<section class="feat" aria-labelledby="fh">
+ <h2 id="fh">Everything a HyperPay checkout needs</h2>
+ <p>The official OPPWA SDKs for iOS and Android ship inside the package. You write TypeScript; the bridge handles the native side.</p>
+ <div class="grid">
+  <a class="card hl" href="#card-payment"><div class="ic"><svg width="20" height="20"><use href="#i-card"/></svg></div><h3>Card payments</h3><p>VISA, Mastercard, MADA, MEEZA, AMEX and 41 typed brands through one call.</p></a>
+  <a class="card" href="#apple-pay"><div class="ic"><svg width="20" height="20"><use href="#i-apple"/></svg></div><h3>Apple Pay</h3><p>Native payment sheet with 35 networks, including mada and Meeza.</p></a>
+  <a class="card" href="#deep-links"><div class="ic"><svg width="20" height="20"><use href="#i-shield"/></svg></div><h3>3-D Secure 2</h3><p>Challenges run natively, with redirect back to your app via a deep link.</p></a>
+  <a class="card" href="#status-lookup"><div class="ic"><svg width="20" height="20"><use href="#i-receipt"/></svg></div><h3>610 result codes</h3><p>Map any HyperPay code to a status and description, offline.</p></a>
+  <a class="card" href="#types"><div class="ic"><svg width="20" height="20" style="color:#3178c6"><use href="#i-ts"/></svg></div><h3>TypeScript first</h3><p>Typed params, responses, brands, networks and country codes.</p></a>
+  <a class="card" href="#loading"><div class="ic"><svg width="20" height="20"><use href="#i-timer"/></svg></div><h3>Loading hook</h3><p><code>useTransactionLoading()</code> tracks native progress for your UI.</p></a>
+ </div>
+</section>
+
+<section class="flow" aria-labelledby="flh">
+ <div class="flow-hd"><h2 id="flh">How a payment flows</h2><p>Your access token stays on your server. The app only handles a short-lived <code>checkoutID</code>.</p></div>
+ <ol class="steps">
+  <li class="step"><div class="st"><span class="sic"><svg width="22" height="22"><use href="#i-server"/></svg></span><span class="who">Your server</span></div>
+   <h3>Create a checkout</h3><p>Send the amount, currency and entity ID to HyperPay and return the checkout <code>id</code> to the app.</p>
+   <div class="call"><b>POST</b> /v1/checkouts</div></li>
+  <li class="step key"><div class="st"><span class="sic"><svg width="22" height="22"><use href="#i-phone"/></svg></span><span class="who">This SDK</span></div>
+   <h3>Pay in the app</h3><p>Collect the card or open Apple Pay. The native SDK sends the details straight to HyperPay.</p>
+   <div class="call"><b style="color:var(--y)">CARD · APPLE PAY</b>createPaymentTransaction()</div></li>
+  <li class="step"><div class="st"><span class="sic"><svg width="22" height="22"><use href="#i-shield"/></svg></span><span class="who">Issuer bank</span></div>
+   <h3>3-D Secure</h3><p>The bank may ask the shopper to confirm. They return to your app through the deep link.</p>
+   <div class="call"><b style="color:var(--mute)">REDIRECT</b>shopperResultURL</div></li>
+  <li class="step"><div class="st"><span class="sic"><svg width="22" height="22"><use href="#i-verified"/></svg></span><span class="who">Your server</span></div>
+   <h3>Verify the result</h3><p>Fetch the payment status, then map the code to a clear outcome.</p>
+   <div class="call"><b>GET</b> /v1/checkouts/{id}/payment</div></li>
+ </ol>
+</section>
+
+<div class="docs">
+ <nav class="nav" id="nav" aria-label="Documentation">
+  <h4>Getting started</h4>
+  <a href="#requirements">Requirements</a>
+  <a href="#installation">Installation</a>
+  <a href="#setup">Initialize</a>
+  <a href="#deep-links">Return URL</a>
+  <a href="#quick-start">Quick start</a>
+  <h4>Payments</h4>
+  <a href="#card-payment">Card payment</a>
+  <a href="#apple-pay">Apple Pay</a>
+  <a href="#loading">Loading state</a>
+  <a href="#payment-status">Payment status</a>
+  <a href="#status-lookup">Result code lookup</a>
+  <a href="#server">Server integration</a>
+  <h4>Reference</h4>
+  <a href="#api">API reference</a>
+  <a href="#types">TypeScript types</a>
+  <a href="#brands">Card brands</a>
+  <a href="#networks">Apple Pay networks</a>
+  <a href="#android-config">Android config</a>
+  <h4>Shipping</h4>
+  <a href="#production">Go-live checklist</a>
+  <a href="#troubleshooting">Troubleshooting</a>
+  <a href="#roadmap">Roadmap (TODO)</a>
+  <a href="#example">Example app</a>
+  <a href="#contributing">Contributing &amp; license</a>
+ </nav>
+
+ <article>
+  <section id="requirements"><div class="crumb">Getting started</div>
+   <h2>Requirements<a class="hash" href="#requirements" aria-label="Link to section">#</a></h2>
+   <div class="tw"><table class="stack">
+    <thead><tr><th>Dependency</th><th>Minimum</th><th>Notes</th></tr></thead>
+    <tbody>
+     <tr><td>React Native</td><td><code>0.63+</code></td><td>Bare app or Expo dev client (not Expo Go).</td></tr>
+     <tr><td>iOS</td><td><code>13.0+</code></td><td>Set by the podspec. Apple Pay networks have their own minimums.</td></tr>
+     <tr><td>Xcode</td><td><code>16+</code></td><td>Needed for the bundled <code>OPPWAMobile.xcframework</code>.</td></tr>
+     <tr><td>Android</td><td><code>minSdk 24</code></td><td>Builds with <code>compileSdk 35</code> / <code>targetSdk 35</code> by default — <a href="#android-config">overridable</a>.</td></tr>
+     <tr><td>HyperPay account</td><td>—</td><td>Access token and entity ID(s), test and live.</td></tr>
+    </tbody>
+   </table></div>
+   <p>The native SDKs are bundled — OPPWA Mobile 7.11.0 on Android and the IPWorks 3DS SDK on both platforms — so there is nothing to download from HyperPay.</p>
+  </section>
+
+  <section id="installation"><div class="crumb">Getting started</div>
+   <h2>Installation<a class="hash" href="#installation" aria-label="Link to section">#</a></h2>
+   <div class="seg" role="tablist">
+    <button role="tab" aria-selected="true" data-pane="pm-npm">npm</button>
+    <button role="tab" aria-selected="false" data-pane="pm-yarn">yarn</button>
+    <button role="tab" aria-selected="false" data-pane="pm-pnpm">pnpm</button>
+   </div>
+   <div class="panes">
+    <div id="pm-npm"><pre data-lang="sh">npm install react-native-hyperpay-sdk</pre></div>
+    <div id="pm-yarn" hidden><pre data-lang="sh">yarn add react-native-hyperpay-sdk</pre></div>
+    <div id="pm-pnpm" hidden><pre data-lang="sh">pnpm add react-native-hyperpay-sdk</pre></div>
+   </div>
+   <h3>iOS</h3>
+   <pre data-lang="sh">cd ios &amp;&amp; pod install</pre>
+   <h3>Android</h3>
+   <p>Nothing to add — auto-linking registers the native module. Rebuild the app after installing.</p>
+   <div class="co warn"><svg width="20" height="20"><use href="#i-warn"/></svg><p><b>Expo:</b> this is a native module, so it doesn’t run in Expo Go. Use a bare app, or Expo with a custom dev client (<code>npx expo prebuild</code>).</p></div>
+  </section>
+
+  <section id="setup"><div class="crumb">Getting started</div>
+   <h2>Initialize<a class="hash" href="#setup" aria-label="Link to section">#</a></h2>
+   <p>Call <code>HyperPay.init()</code> once before any payment — in your entry file, or when the checkout screen mounts.</p>
+   <pre data-lang="ts" data-file="App.tsx">import HyperPay from 'react-native-hyperpay-sdk';
+
+HyperPay.init({
+  shopperResultURL: 'com.yourapp.payments://result', // deep link back into your app
+  mode: 'TestMode',                    // 'TestMode' | 'LiveMode'
+  // Apple Pay (iOS only)
+  countryCode: 'SA',                   // ISO 3166-1 alpha-2
+  merchantIdentifier: 'merchant.com.yourapp',
+  companyName: 'Your Store',           // shown as "Pay Your Store"
+  supportedNetworks: ['Visa', 'MasterCard', 'mada'],
+  currencyCode: 'SAR',                 // ISO 4217
+});</pre>
+   <h3>Config options</h3>
+   <div class="tw"><table class="stack">
+    <thead><tr><th>Option</th><th>Type</th><th>Description</th></tr></thead>
+    <tbody>
+     <tr><td><code>shopperResultURL</code><span class="r">required</span></td><td><code>string</code></td><td>Where the shopper returns after an async or 3-D Secure flow. Must match a scheme your app registers — see <a href="#deep-links">Return URL</a>.</td></tr>
+     <tr><td><code>mode</code></td><td><code>'TestMode' | 'LiveMode'</code></td><td>Payment environment. Defaults to <code>'TestMode'</code>.</td></tr>
+     <tr><td><code>countryCode</code><span class="o">Apple Pay</span></td><td><code>CountryCodes</code></td><td>Merchant country, e.g. <code>'SA'</code>, <code>'AE'</code>, <code>'EG'</code>.</td></tr>
+     <tr><td><code>merchantIdentifier</code><span class="o">Apple Pay</span></td><td><code>string</code></td><td>Merchant ID from your Apple Developer account.</td></tr>
+     <tr><td><code>companyName</code><span class="o">iOS</span></td><td><code>string</code></td><td>Name in the Apple Pay sheet, after “Pay”.</td></tr>
+     <tr><td><code>supportedNetworks</code><span class="o">iOS</span></td><td><code>SupportedNetworks[]</code></td><td>Networks Apple Pay accepts — see <a href="#networks">networks</a>.</td></tr>
+     <tr><td><code>currencyCode</code><span class="o">iOS</span></td><td><code>string</code></td><td>ISO 4217 currency for the Apple Pay sheet.</td></tr>
+    </tbody>
+   </table></div>
+  </section>
+
+  <section id="deep-links"><div class="crumb">Getting started</div>
+   <h2>Return URL<a class="hash" href="#deep-links" aria-label="Link to section">#</a></h2>
+   <p>3-D Secure challenges and async brands can take the shopper to the issuer’s page. HyperPay sends them back to your <code>shopperResultURL</code>, so register its scheme on both platforms.</p>
+   <h3>iOS</h3>
+   <pre data-lang="xml" data-file="ios/YourApp/Info.plist">&lt;key&gt;CFBundleURLTypes&lt;/key&gt;
+&lt;array&gt;
+  &lt;dict&gt;
+    &lt;key&gt;CFBundleURLName&lt;/key&gt;
+    &lt;string&gt;payments&lt;/string&gt;
+    &lt;key&gt;CFBundleURLSchemes&lt;/key&gt;
+    &lt;array&gt;
+      &lt;string&gt;com.yourapp.payments&lt;/string&gt;
+    &lt;/array&gt;
+  &lt;/dict&gt;
+&lt;/array&gt;</pre>
+   <h3>Android</h3>
+   <pre data-lang="xml" data-file="android/app/src/main/AndroidManifest.xml">&lt;activity android:name=".MainActivity" android:launchMode="singleTask"&gt;
+  &lt;intent-filter&gt;
+    &lt;action android:name="android.intent.action.VIEW" /&gt;
+    &lt;category android:name="android.intent.category.DEFAULT" /&gt;
+    &lt;category android:name="android.intent.category.BROWSABLE" /&gt;
+    &lt;data android:scheme="com.yourapp.payments" /&gt;
+  &lt;/intent-filter&gt;
+&lt;/activity&gt;</pre>
+   <div class="co tip"><svg width="20" height="20" style="color:var(--ok)"><use href="#i-tip"/></svg><p>Keep the scheme lowercase and unique to your app. You can override it per payment with the <code>shopperResultURL</code> param.</p></div>
+  </section>
+
+  <section id="quick-start"><div class="crumb">Getting started</div>
+   <h2>Quick start<a class="hash" href="#quick-start" aria-label="Link to section">#</a></h2>
+   <p>A complete checkout screen: get a checkout from your server, pay by card, then confirm and map the result.</p>
+   <pre data-lang="tsx" data-file="CheckoutScreen.tsx">import React from 'react';
+import { ActivityIndicator, Alert, Button, View } from 'react-native';
+import HyperPay, { useTransactionLoading } from 'react-native-hyperpay-sdk';
+
+HyperPay.init({ shopperResultURL: 'com.yourapp.payments://result', mode: 'TestMode' });
+
+const API = 'https://api.yourapp.com';
+
+export function CheckoutScreen() {
+  const isLoading = useTransactionLoading();
+
+  const pay = async () =&gt; {
+    try {
+      // 1. Your server creates the checkout
+      const { checkoutID } = await fetch(`${API}/checkouts`, { method: 'POST' }).then(r =&gt; r.json());
+
+      // 2. Charge the card through the native SDK
+      await HyperPay.createPaymentTransaction({
+        paymentBrand: 'VISA',
+        holderName: 'Sara Ahmed',
+        cardNumber: '4200000000000000', // test card
+        expiryMonth: '12',
+        expiryYear: '2030',
+        cvv: '123',
+        checkoutID,
+      });
+
+      // 3. Your server asks HyperPay for the final result
+      const result = await fetch(`${API}/checkouts/${checkoutID}/status`).then(r =&gt; r.json());
+      const { status, description } = HyperPay.getPaymentStatus(result.code);
+
+      Alert.alert(status === 'successfully' ? 'Paid' : 'Payment failed', description);
+    } catch (e: any) {
+      Alert.alert('Payment error', e?.message ?? String(e));
+    }
+  };
+
+  return (
+    &lt;View&gt;
+      {isLoading &amp;&amp; &lt;ActivityIndicator size="large" /&gt;}
+      &lt;Button title="Pay 100 SAR" onPress={pay} disabled={isLoading} /&gt;
+    &lt;/View&gt;
+  );
+}</pre>
+  </section>
+
+  <section id="card-payment"><div class="crumb">Payments</div>
+   <h2>Card payment<a class="hash" href="#card-payment" aria-label="Link to section">#</a></h2>
+   <p>Pass the card details and the <code>checkoutID</code> from your server. The SDK submits them straight to HyperPay and runs 3-D Secure if the issuer asks.</p>
+   <pre data-lang="ts">const response = await HyperPay.createPaymentTransaction({
+  paymentBrand: 'MADA',             // any CardAccountBrands value
+  holderName: 'Sara Ahmed',
+  cardNumber: '4464040000000007',
+  expiryMonth: '12',                // 2 digits
+  expiryYear: '2030',               // 4 digits
+  cvv: '123',
+  checkoutID,                       // from your server
+  shopperResultURL: 'com.yourapp.payments://result', // optional override
+});
+
+// {
+//   status: 'successfully' | 'pending' | 'rejected' | 'risk' | 'chargeback' | 'declines',
+//   checkoutId: string,
+//   redirectURL: string   // non-empty when the shopper was sent to a web page
+// }</pre>
+   <div class="co warn"><svg width="20" height="20"><use href="#i-warn"/></svg><p><b>Always verify on your server.</b> The response says how the in-app step ended, not whether money moved. Check the payment status from your backend before fulfilling — see <a href="#server">Server integration</a>.</p></div>
+   <p>The promise rejects when a payment can’t start — invalid parameters, a network error, or (Android) no foreground activity — so wrap calls in <code>try / catch</code>.</p>
+  </section>
+
+  <section id="apple-pay"><div class="crumb">Payments · iOS only</div>
+   <h2>Apple Pay<a class="hash" href="#apple-pay" aria-label="Link to section">#</a></h2>
+   <ol class="num">
+    <li>Create a Merchant ID in your Apple Developer account and set up Apple Pay with HyperPay for it.</li>
+    <li>In Xcode: <b>Signing &amp; Capabilities → + Capability → Apple Pay</b>, then tick the Merchant ID.</li>
+    <li>Pass <code>merchantIdentifier</code>, <code>countryCode</code>, <code>supportedNetworks</code> and <code>currencyCode</code> to <code>init()</code>.</li>
+   </ol>
+   <pre data-lang="ts">import { Platform } from 'react-native';
+
+if (Platform.OS === 'ios') {
+  const result = await HyperPay.applePay({
+    checkoutID,
+    amount: '100.00',          // shown in the Apple Pay sheet
+    companyName: 'Your Store', // optional, overrides init
+    currencyCode: 'SAR',       // optional, overrides init
+  });
+
+  // { resourcePath?: string }  synchronous — verify now from your server
+  // { redirectURL?: string }   async — verify when the shopper returns
+}</pre>
+   <div class="co"><svg width="20" height="20" style="color:var(--mute)"><use href="#i-info"/></svg><p>Show the same <code>amount</code> as the checkout your server created.</p></div>
+  </section>
+
+  <section id="loading"><div class="crumb">Payments</div>
+   <h2>Loading state<a class="hash" href="#loading" aria-label="Link to section">#</a></h2>
+   <p><code>useTransactionLoading()</code> returns <code>true</code> while a transaction is processing. It listens to the native <code>onProgress</code> event, so there’s no state to manage.</p>
+   <pre data-lang="tsx">const isLoading = useTransactionLoading();
+
+return &lt;Button title="Pay" onPress={pay} disabled={isLoading} /&gt;;</pre>
+   <h3>Outside a component</h3>
+   <p>Pass <code>onProgress</code> as the second argument. The listener removes itself when loading ends.</p>
+   <pre data-lang="ts">await HyperPay.createPaymentTransaction(params, (isLoading) =&gt; {
+  store.setPaying(isLoading);
+});
+
+await HyperPay.applePay(params, (isLoading) =&gt; console.log('Apple Pay busy:', isLoading));</pre>
+  </section>
+
+  <section id="payment-status"><div class="crumb">Payments</div>
+   <h2>Payment status<a class="hash" href="#payment-status" aria-label="Link to section">#</a></h2>
+   <p><code>getPaymentStatus()</code> maps a HyperPay result code to a description and one of five statuses. It runs locally — no network call.</p>
+   <pre data-lang="ts">HyperPay.getPaymentStatus('000.000.000');
+// { code: '000.000.000', description: 'Transaction succeeded', status: 'successfully' }
+
+HyperPay.getPaymentStatus('999.999.999');
+// { code: '999.999.999', description: 'This status code is invalid', status: 'error' }</pre>
+   <div class="tw"><table class="stack">
+    <thead><tr><th>Status</th><th>Meaning</th><th>What to do</th></tr></thead>
+    <tbody>
+     <tr><td><span class="pill s-successfully">successfully</span></td><td>Succeeded, including “review manually” successes.</td><td>Fulfil. Flag <code>000.400.*</code> codes for review.</td></tr>
+     <tr><td><span class="pill s-pending">pending</span></td><td>Waiting on the shopper, bank or a risk check.</td><td>Don’t fulfil yet; check again later.</td></tr>
+     <tr><td><span class="pill s-rejected">rejected</span></td><td>Declined by bank, 3-D Secure, risk or validation.</td><td>Show the reason; let the shopper retry.</td></tr>
+     <tr><td><span class="pill s-Chargeback">Chargeback</span></td><td>Chargeback-related code.</td><td>Handle in your back office.</td></tr>
+     <tr><td><span class="pill s-error">error</span></td><td>Unknown code.</td><td>Log it; treat as failed.</td></tr>
+    </tbody>
+   </table></div>
+  </section>
+
+  <section id="status-lookup"><div class="crumb">Payments · Interactive</div>
+   <h2>Result code lookup<a class="hash" href="#status-lookup" aria-label="Link to section">#</a></h2>
+   <p>Search the same table the SDK ships — by code, part of a code, or a word in the description.</p>
+   <div class="lookup">
+    <label class="field" for="q"><svg width="18" height="18" style="color:var(--mute)"><use href="#i-search"/></svg><input id="q" type="search" autocomplete="off" spellcheck="false" value="000.000.000" placeholder="800.100.151 or “expired”" aria-label="Result code or keyword"></label>
+    <div class="quick" id="quick"></div>
+    <div class="res" id="res" aria-live="polite"></div>
+   </div>
+  </section>
+
+  <section id="server"><div class="crumb">Payments</div>
+   <h2>Server integration<a class="hash" href="#server" aria-label="Link to section">#</a></h2>
+   <p>Two endpoints on your backend complete the flow. Shown with Node and Express — any stack works, it’s plain HTTPS.</p>
+   <pre data-lang="js" data-file="server.js">// Keep the token on the server — never ship it in the app
+const HOST = 'https://eu-test.oppwa.com';   // live: https://eu-prod.oppwa.com
+const TOKEN = process.env.HYPERPAY_TOKEN;
+const ENTITY = process.env.HYPERPAY_ENTITY_ID; // MADA usually has its own entity ID
+
+// 1. Create a checkout
+app.post('/checkouts', async (req, res) =&gt; {
+  const body = new URLSearchParams({
+    entityId: ENTITY,
+    amount: '100.00',
+    currency: 'SAR',
+    paymentType: 'DB',            // DB = debit (capture now)
+    merchantTransactionId: req.body.orderId,
+  });
+  const r = await fetch(`${HOST}/v1/checkouts`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${TOKEN}` },
+    body,
+  });
+  const data = await r.json();
+  res.json({ checkoutID: data.id });
+});
+
+// 2. Get the payment result
+app.get('/checkouts/:id/status', async (req, res) =&gt; {
+  const url = `${HOST}/v1/checkouts/${req.params.id}/payment?entityId=${ENTITY}`;
+  const r = await fetch(url, { headers: { Authorization: `Bearer ${TOKEN}` } });
+  const data = await r.json();
+  res.json(data.result); // { code: '000.100.110', description: '...' }
+});</pre>
+   <p>Pass <code>result.code</code> to <code>HyperPay.getPaymentStatus()</code> in the app. Full parameter list: <a href="https://hyperpay.docs.oppwa.com/">HyperPay developer docs</a>.</p>
+  </section>
+
+  <section id="api"><div class="crumb">Reference</div>
+   <h2>API reference<a class="hash" href="#api" aria-label="Link to section">#</a></h2>
+   <pre data-lang="ts">import HyperPay, { useTransactionLoading } from 'react-native-hyperpay-sdk';</pre>
+   <div class="api"><div class="api-h">HyperPay.<b>init</b>(config: Config): Config</div>
+    <div class="api-b"><p>Stores the merchant configuration in the native SDK. Call once before any payment. Returns the applied config. See <a href="#setup">config options</a>.</p></div></div>
+   <div class="api"><div class="api-h">HyperPay.<b>createPaymentTransaction</b>(params, onProgress?): Promise&lt;CreateTransactionResponseType&gt;</div>
+    <div class="api-b"><p>Submits a card payment for a server-created checkout and runs 3-D Secure if needed.</p>
+     <div class="tw"><table class="stack"><thead><tr><th>Param</th><th>Type</th><th>Description</th></tr></thead><tbody>
+      <tr><td><code>paymentBrand</code><span class="r">required</span></td><td><code>CardAccountBrands</code></td><td>Card brand, e.g. <code>'VISA'</code>, <code>'MADA'</code>.</td></tr>
+      <tr><td><code>holderName</code><span class="r">required</span></td><td><code>string</code></td><td>Name on the card.</td></tr>
+      <tr><td><code>cardNumber</code><span class="r">required</span></td><td><code>string</code></td><td>Card number, digits only.</td></tr>
+      <tr><td><code>expiryMonth</code><span class="r">required</span></td><td><code>string</code></td><td>Two digits, e.g. <code>'07'</code>.</td></tr>
+      <tr><td><code>expiryYear</code><span class="r">required</span></td><td><code>string</code></td><td>Four digits, e.g. <code>'2030'</code>.</td></tr>
+      <tr><td><code>cvv</code><span class="r">required</span></td><td><code>string</code></td><td>Security code.</td></tr>
+      <tr><td><code>checkoutID</code><span class="r">required</span></td><td><code>string</code></td><td>From your server’s <code>/v1/checkouts</code> call.</td></tr>
+      <tr><td><code>shopperResultURL</code></td><td><code>string</code></td><td>Overrides the value from <code>init()</code>.</td></tr>
+      <tr><td><code>onProgress</code></td><td><code>(isLoading: boolean) =&gt; void</code></td><td>Second argument; called as processing starts and ends.</td></tr>
+     </tbody></table></div></div></div>
+   <div class="api"><div class="api-h">HyperPay.<b>applePay</b>(params, onProgress?): Promise&lt;ApplePayCallback&gt;</div>
+    <div class="api-b"><p>iOS only. Presents the Apple Pay sheet and submits the token to HyperPay.</p>
+     <div class="tw"><table class="stack"><thead><tr><th>Param</th><th>Type</th><th>Description</th></tr></thead><tbody>
+      <tr><td><code>checkoutID</code><span class="r">required</span></td><td><code>string</code></td><td>From your server.</td></tr>
+      <tr><td><code>amount</code></td><td><code>string</code></td><td>Amount shown in the sheet, e.g. <code>'100.00'</code>.</td></tr>
+      <tr><td><code>companyName</code></td><td><code>string</code></td><td>Overrides <code>init()</code>.</td></tr>
+      <tr><td><code>currencyCode</code></td><td><code>string</code></td><td>Overrides <code>init()</code>.</td></tr>
+     </tbody></table></div></div></div>
+   <div class="api"><div class="api-h">HyperPay.<b>getPaymentStatus</b>(code: string): PaymentStatus</div>
+    <div class="api-b"><p>Maps a result code to <code>{ code, description, status }</code>. Unknown codes return <code>status: 'error'</code>.</p></div></div>
+   <div class="api"><div class="api-h"><b>useTransactionLoading</b>(): boolean</div>
+    <div class="api-b"><p>React hook: <code>true</code> while a transaction is in progress, <code>false</code> when it completes or fails.</p></div></div>
+  </section>
+
+  <section id="types"><div class="crumb">Reference</div>
+   <h2>TypeScript types<a class="hash" href="#types" aria-label="Link to section">#</a></h2>
+   <pre data-lang="ts">import type {
+  Config,
+  CreateTransactionParams,
+  CreateTransactionResponseType,
+  ApplyPayParams,
+  ApplePayCallback,
+  PaymentStatus,
+} from 'react-native-hyperpay-sdk';
+
+type CreateTransactionResponseType = {
+  status: 'pending' | 'rejected' | 'risk' | 'chargeback' | 'declines' | 'successfully';
+  checkoutId: string;
+  redirectURL: string;
+};
+
+type ApplePayCallback = { redirectURL?: string; resourcePath?: string };
+
+type PaymentStatus = {
+  code: string;
+  description: string;
+  status: 'successfully' | 'rejected' | 'Chargeback' | 'pending' | 'error';
+};</pre>
+  </section>
+
+  <section id="brands"><div class="crumb">Reference</div>
+   <h2>Card brands<a class="hash" href="#brands" aria-label="Link to section">#</a></h2>
+   <p>Values for <code>paymentBrand</code>. Highlighted brands are the most used in the Gulf and Egypt; your HyperPay entity must have each brand enabled.</p>
+   <div class="chips" id="brandChips"></div>
+   <div class="co"><svg width="20" height="20" style="color:var(--mute)"><use href="#i-info"/></svg><p><b>MADA</b> cards go with <code>paymentBrand: 'MADA'</code> and a checkout created with your MADA entity ID. <code>MEEZA</code> (Egypt) and <code>BCMC</code> are processed asynchronously.</p></div>
+  </section>
+
+  <section id="networks"><div class="crumb">Reference · iOS</div>
+   <h2>Apple Pay networks<a class="hash" href="#networks" aria-label="Link to section">#</a></h2>
+   <p>Values for <code>supportedNetworks</code>, matched case-insensitively. Devices ignore networks their iOS version doesn’t support.</p>
+   <div class="tw scroll"><table>
+    <thead><tr><th>Network</th><th style="text-align:right">Min iOS</th><th>Region</th></tr></thead>
+    <tbody id="netRows"></tbody>
+   </table></div>
+  </section>
+
+  <section id="android-config"><div class="crumb">Reference · Android</div>
+   <h2>Android configuration<a class="hash" href="#android-config" aria-label="Link to section">#</a></h2>
+   <p>Optional: override the SDK versions the library builds with.</p>
+   <pre data-lang="gradle" data-file="android/build.gradle">ext {
+    HyperPay_compileSdkVersion = 35
+    HyperPay_minSdkVersion     = 24
+    HyperPay_targetSdkVersion  = 35
+}</pre>
+  </section>
+
+  <section id="production"><div class="crumb">Shipping</div>
+   <h2>Go-live checklist<a class="hash" href="#production" aria-label="Link to section">#</a></h2>
+   <ul class="check">
+    <li><span>Set <code>mode: 'LiveMode'</code> and point your server at <code>eu-prod.oppwa.com</code> with live credentials.</span></li>
+    <li><span>For iOS release builds, swap <code>ipworks3ds_sdk.xcframework</code> for <code>ipworks3ds_sdk_deploy.xcframework</code> in the podspec, as the package notes.</span></li>
+    <li><span>Use the right entity ID per brand on the server (e.g. a separate MADA entity).</span></li>
+    <li><span>Confirm every payment from your server before fulfilling an order.</span></li>
+    <li><span>Register the <code>shopperResultURL</code> scheme on both platforms and test a 3-D Secure challenge end to end.</span></li>
+    <li><span>Enable Apple Pay with the production Merchant ID and certificate configured in HyperPay.</span></li>
+    <li><span>Never log or store card numbers or CVV in your app or analytics.</span></li>
+   </ul>
+  </section>
+
+  <section id="troubleshooting"><div class="crumb">Shipping</div>
+   <h2>Troubleshooting<a class="hash" href="#troubleshooting" aria-label="Link to section">#</a></h2>
+   <details class="faq" open><summary>“The package doesn't seem to be linked”</summary><div><p>Run <code>cd ios &amp;&amp; pod install</code>, rebuild the app (a Metro reload isn’t enough), and make sure you aren’t in Expo Go.</p></div></details>
+   <details class="faq"><summary>Status comes back <code>pending</code></summary><div><p>The shopper may still be on a 3-D Secure or bank page. Check <code>redirectURL</code>, wait for the return through <code>shopperResultURL</code>, then query the status from your server.</p></div></details>
+   <details class="faq"><summary>The app doesn’t reopen after 3-D Secure</summary><div><p>The scheme isn’t registered or doesn’t match <code>shopperResultURL</code> exactly. Re-check <a href="#deep-links">Return URL</a> on both platforms.</p></div></details>
+   <details class="faq"><summary>The Apple Pay sheet doesn’t appear</summary><div><p>Check the Apple Pay capability and Merchant ID in Xcode, that <code>merchantIdentifier</code> and <code>countryCode</code> were passed to <code>init()</code>, and that the device has a card on one of your networks.</p></div></details>
+   <details class="faq"><summary>Android build errors about SDK versions</summary><div><p>Raise your app’s <code>compileSdkVersion</code> to 35, or set the overrides in <a href="#android-config">Android configuration</a>.</p></div></details>
+  </section>
+
+  <section id="roadmap"><div class="crumb">Project</div>
+   <h2>Roadmap (TODO)<a class="hash" href="#roadmap" aria-label="Link to section">#</a></h2>
+   <p>Today the SDK covers card brands and Apple Pay. HyperPay offers more payment methods than that, and several of them already exist in the bundled OPPWA SDK or in the package’s type files (<code>VirtualAccountBrands</code>). These are next.</p>
+   <div class="prog"><span>Payment methods shipped</span><div class="bar"><i style="width:15%"></i></div><span class="mono">2 / 13</span></div>
+   <h3>Wallets</h3>
+   <div class="tw"><table class="stack">
+    <thead><tr><th>Method</th><th>Brand value</th><th>Platform</th><th>Region</th><th>Status</th></tr></thead>
+    <tbody>
+     <tr><td>Card payments</td><td><code>VISA</code>, <code>MADA</code>, …</td><td>iOS · Android</td><td>Global</td><td><span class="pill s-successfully">Shipped</span></td></tr>
+     <tr><td>Apple Pay</td><td><code>APPLEPAY</code></td><td>iOS</td><td>Global</td><td><span class="pill s-successfully">Shipped</span></td></tr>
+     <tr><td>STC Pay</td><td><code>STC_PAY</code></td><td>iOS · Android</td><td>Saudi Arabia</td><td><span class="todo">TODO</span></td></tr>
+     <tr><td>Google Pay</td><td><code>GOOGLEPAY</code></td><td>Android</td><td>Global</td><td><span class="todo">TODO</span></td></tr>
+     <tr><td>Samsung Pay</td><td><code>SAMSUNGPAY</code></td><td>Android</td><td>Global</td><td><span class="todo">TODO</span></td></tr>
+     <tr><td>PayPal</td><td><code>PAYPAL</code></td><td>iOS · Android</td><td>Global</td><td><span class="todo">TODO</span></td></tr>
+    </tbody>
+   </table></div>
+   <h3>Buy now, pay later</h3>
+   <div class="tw"><table class="stack">
+    <thead><tr><th>Method</th><th>Brand value</th><th>Platform</th><th>Region</th><th>Status</th></tr></thead>
+    <tbody>
+     <tr><td>Tabby</td><td><code>TABBY</code></td><td>iOS · Android</td><td>Gulf</td><td><span class="todo">TODO</span></td></tr>
+     <tr><td>valU</td><td><code>VALU</code></td><td>iOS · Android</td><td>Egypt</td><td><span class="todo">TODO</span></td></tr>
+     <tr><td>Klarna</td><td><code>KLARNA_PAYMENTS_*</code></td><td>iOS · Android</td><td>Europe</td><td><span class="todo">TODO</span></td></tr>
+    </tbody>
+   </table></div>
+   <h3>Bank transfers &amp; local methods</h3>
+   <div class="tw"><table class="stack">
+    <thead><tr><th>Method</th><th>Brand value</th><th>Platform</th><th>Region</th><th>Status</th></tr></thead>
+    <tbody>
+     <tr><td>SADAD</td><td><code>SADAD_VA</code></td><td>iOS · Android</td><td>Saudi Arabia</td><td><span class="todo">TODO</span></td></tr>
+     <tr><td>CliQ</td><td><code>CLIQ</code></td><td>iOS · Android</td><td>Jordan</td><td><span class="todo">TODO</span></td></tr>
+     <tr><td>Alipay</td><td><code>ALIPAY</code></td><td>iOS · Android</td><td>China</td><td><span class="todo">TODO</span></td></tr>
+     <tr><td>WeChat Pay</td><td><code>WECHAT_PAY</code></td><td>iOS · Android</td><td>China</td><td><span class="todo">TODO</span></td></tr>
+    </tbody>
+   </table></div>
+   <h3>SDK features</h3>
+   <div class="rm">
+    <div class="card"><h3>Saved cards (tokenization)<span class="todo">TODO</span></h3><p>Store a card on the first payment and charge it later with a token, no card form.</p></div>
+    <div class="card"><h3>Ready UI checkout<span class="todo">TODO</span></h3><p>Open HyperPay’s prebuilt checkout screen listing every brand enabled on the entity.</p></div>
+    <div class="card"><h3>Card brand detection<span class="todo">TODO</span></h3><p>Detect <code>VISA</code> / <code>MADA</code> / <code>MASTER</code> from the card number as the shopper types.</p></div>
+    <div class="card"><h3>Typed native errors<span class="todo">TODO</span></h3><p>Reject promises with stable error codes instead of raw native messages.</p></div>
+   </div>
+   <div class="co"><svg width="20" height="20" style="color:var(--mute)"><use href="#i-info"/></svg><p>Each method must also be enabled on your HyperPay entity. Need one sooner? <a href="https://github.com/RMabroukS/react-native-hyperpay-sdk/issues">Open an issue</a> or send a pull request.</p></div>
+  </section>
+
+  <section id="example"><div class="crumb">Shipping</div>
+   <h2>Example app<a class="hash" href="#example" aria-label="Link to section">#</a></h2>
+   <p>A runnable app with card and Apple Pay flows lives in <code>example/</code>.</p>
+   <pre data-lang="sh">git clone https://github.com/RMabroukS/react-native-hyperpay-sdk
+cd react-native-hyperpay-sdk
+yarn bootstrap        # dependencies + pods
+yarn example android
+yarn example ios</pre>
+  </section>
+
+  <section id="contributing"><div class="crumb">Project</div>
+   <h2>Contributing &amp; license<a class="hash" href="#contributing" aria-label="Link to section">#</a></h2>
+   <p>Issues and pull requests are welcome on <a href="https://github.com/RMabroukS/react-native-hyperpay-sdk/issues">GitHub</a> — please use conventional commits (see <a href="https://github.com/RMabroukS/react-native-hyperpay-sdk/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>).</p>
+   <p>Released under the MIT License. HyperPay and OPPWA are trademarks of their owners; this is a community-maintained bridge.</p>
+   <div class="pn"><a href="#top"><small>Back to</small>Overview</a><a href="#quick-start"><small>Start building</small>Quick start →</a></div>
+  </section>
+ </article>
+
+ <aside class="toc" aria-label="On this page">
+  <b>On this page</b>
+  <div id="toc"></div>
+  <div class="gh">
+   <a href="https://github.com/RMabroukS/react-native-hyperpay-sdk/issues">Report an issue</a>
+   <a href="https://github.com/RMabroukS/react-native-hyperpay-sdk">Star on GitHub</a>
+  </div>
+ </aside>
+</div>
+
+<footer><div class="f">
+ <span>Built and maintained by <a href="https://ragabmabrouk.com">Ragab Mabrouk</a></span>
+ <span><a href="https://github.com/RMabroukS/react-native-hyperpay-sdk">GitHub</a> · <a href="https://www.npmjs.com/package/react-native-hyperpay-sdk">npm</a> · MIT · v1.0.8</span>
+</div></footer>
+
+<dialog id="pal" aria-label="Search documentation"><div class="pal">
+ <label class="field"><svg width="18" height="18" style="color:var(--mute)"><use href="#i-search"/></svg><input id="pq" type="text" autocomplete="off" placeholder="Search sections…" aria-label="Search sections"><kbd>Esc</kbd></label>
+ <ul id="pl"></ul>
+ <div class="ft"><span><kbd>↑</kbd> <kbd>↓</kbd> to move</span><span><kbd>↵</kbd> to open</span></div>
+</div></dialog>
+
+<script id="codes" type="application/json">{"groups":["successfully","manuallyReviewed","pending","rejection3DsecureAndIntercardRiskChecks","rejectionsByTheExternalBank","rejectionsDueToCommunicationErrors","rejectionsDueToSystemErrors","rejectionsDueToErrorInAsynchonousWorkflow","softDeclines","rejectionsDueToChecksByExternalRiskSystems","rejectionsDueToAddressValidation","rejectionsDueTo3Dsecure","rejectionsDueToBlacklistValidation","rejectionsDueToRiskValidation","rejectionsDueToConfigurationValidation","rejectionsDueToRegistrationValidation","rejectionsDueToJobValidation","rejectionsDueToReferenceValidation","rejectionsDueToFormatValidation","rejectionsDueToContactValidation","rejectionsDueToAccountValidation","rejectionsDueToAmountValidation","chargebackRelatedResultCodes"],"codes":[["000.000.000","Transaction succeeded","successfully",0],["000.000.100","successful request","successfully",0],["000.100.105","Chargeback Representment is successful","successfully",0],["000.100.106","Chargeback Representment cancellation is successful","successfully",0],["000.100.110","Request successfully processed in 'Merchant in Integrator Test Mode'","successfully",0],["000.100.111","Request successfully processed in 'Merchant in Validator Test Mode'","successfully",0],["000.100.112","Request successfully processed in 'Merchant in Connector Test Mode'","successfully",0],["000.300.000","Two-step transaction succeeded","successfully",0],["000.300.100","Risk check successful","successfully",0],["000.300.101","Risk bank account check successful","successfully",0],["000.300.102","Risk report successful","successfully",0],["000.300.103","Exemption check successful","successfully",0],["000.310.100","Account updated","successfully",0],["000.310.101","Account updated (Credit card expired)","successfully",0],["000.310.110","No updates found, but account is valid","successfully",0],["000.600.000","transaction succeeded due to external update","successfully",0],["000.400.000","Transaction succeeded (please review manually due to fraud suspicion)","successfully",1],["000.400.010","Transaction succeeded (please review manually due to AVS return code)","successfully",1],["000.400.020","Transaction succeeded (please review manually due to CVV return code)","successfully",1],["000.400.040","Transaction succeeded (please review manually due to amount mismatch)","successfully",1],["000.400.050","Transaction succeeded (please review manually because transaction is pending)","successfully",1],["000.400.060","Transaction succeeded (approved at merchant's risk)","successfully",1],["000.400.070","Transaction succeeded (waiting for external risk review)","successfully",1],["000.400.080","Transaction succeeded (please review manually because the service was unavailable)","successfully",1],["000.400.081","Transaction succeeded (please review manually, as the risk status not available yet due network timeout)","successfully",1],["000.400.082","Transaction succeeded (please review manually, as the risk status not available yet due processing timeout)","successfully",1],["000.400.090","Transaction succeeded (please review manually due to external risk check)","successfully",1],["000.400.091","Transaction succeeded (Data only)","successfully",1],["000.400.100","Transaction succeeded, risk after payment rejected","successfully",1],["000.400.110","Authentication successful (frictionless flow)","successfully",1],["000.200.000","transaction pending","pending",2],["000.200.001","Transaction pending for acquirer, the consumer is not present","pending",2],["000.200.100","successfully created checkout","pending",2],["000.200.101","successfully updated checkout","pending",2],["000.200.102","successfully deleted checkout","pending",2],["000.200.103","checkout is pending","pending",2],["000.200.200","Transaction initialized","pending",2],["000.200.201","QR Scanned/Link Clicked, waiting for the final authentication result","pending",2],["100.400.500","waiting for external risk","pending",2],["800.400.500","Waiting for confirmation of non-instant payment. Denied for now.","pending",2],["800.400.501","Waiting for confirmation of non-instant debit. Denied for now.","pending",2],["800.400.502","Waiting for confirmation of non-instant refund. Denied for now.","pending",2],["000.400.101","card not participating/authentication unavailable","rejected",3],["000.400.102","user not enrolled","rejected",3],["000.400.103","Technical Error in 3D system","rejected",3],["000.400.104","Missing or malformed 3DSecure Configuration for Channel","rejected",3],["000.400.105","Unsupported User Device - Authentication not possible","rejected",3],["000.400.106","invalid payer authentication response(PARes) in 3DSecure Transaction","rejected",3],["000.400.107","Communication Error to Scheme Directory Server","rejected",3],["000.400.108","Cardholder Not Found - card number provided is not found in the ranges of the issuer","rejected",3],["000.400.109","Card is not enrolled for 3DS version 2","rejected",3],["000.400.111","Data Only request failed","rejected",3],["000.400.200","risk management check communication error","rejected",3],["800.100.100","transaction declined for unknown reason","rejected",4],["800.100.150","transaction declined (refund on gambling tx not allowed)","rejected",4],["800.100.151","transaction declined (invalid card)","rejected",4],["800.100.152","transaction declined by authorization system","rejected",4],["800.100.153","transaction declined (invalid CVV)","rejected",4],["800.100.154","transaction declined (transaction marked as invalid)","rejected",4],["800.100.155","transaction declined (amount exceeds credit)","rejected",4],["800.100.156","transaction declined (format error)","rejected",4],["800.100.157","transaction declined (wrong expiry date)","rejected",4],["800.100.158","transaction declined (suspecting manipulation)","rejected",4],["800.100.159","transaction declined (stolen card)","rejected",4],["800.100.160","transaction declined (card blocked)","rejected",4],["800.100.161","transaction declined (too many invalid tries)","rejected",4],["800.100.162","transaction declined (limit exceeded)","rejected",4],["800.100.163","transaction declined (maximum transaction frequency exceeded)","rejected",4],["800.100.164","transaction declined (merchants limit exceeded)","rejected",4],["800.100.165","transaction declined (card lost)","rejected",4],["800.100.166","transaction declined (Incorrect personal identification number)","rejected",4],["800.100.167","transaction declined (referencing transaction does not match)","rejected",4],["800.100.168","transaction declined (restricted card)","rejected",4],["800.100.169","transaction declined (card type is not processed by the authorization center)","rejected",4],["800.100.170","transaction declined (transaction not permitted)","rejected",4],["800.100.171","transaction declined (pick up card)","rejected",4],["800.100.172","transaction declined (account blocked)","rejected",4],["800.100.173","transaction declined (invalid currency, not processed by authorization center)","rejected",4],["800.100.174","transaction declined (invalid amount)","rejected",4],["800.100.175","transaction declined (invalid brand)","rejected",4],["800.100.176","transaction declined (account temporarily not available. Please try again later)","rejected",4],["800.100.177","transaction declined (amount field should not be empty)","rejected",4],["800.100.178","transaction declined (PIN entered incorrectly too often)","rejected",4],["800.100.179","transaction declined (exceeds withdrawal count limit)","rejected",4],["800.100.190","transaction declined (invalid configuration data)","rejected",4],["800.100.191","transaction declined (transaction in wrong state on aquirer side)","rejected",4],["800.100.192","transaction declined (invalid CVV, Amount has still been reserved on the customer's card and will be released in a few business days. Please ensure the CVV code is accurate before retrying the transaction)","rejected",4],["800.100.195","transaction declined (UserAccount Number/ID unknown)","rejected",4],["800.100.196","transaction declined (registration error)","rejected",4],["800.100.197","transaction declined (registration cancelled externally)","rejected",4],["800.100.198","transaction declined (invalid holder)","rejected",4],["800.100.199","transaction declined (invalid tax number)","rejected",4],["800.100.200","Refer to Payer due to reason not specified","rejected",4],["800.100.201","Account or Bank Details Incorrect","rejected",4],["800.100.202","Account Closed","rejected",4],["800.100.203","Insufficient Funds","rejected",4],["800.100.204","Mandate Expired","rejected",4],["800.100.205","Mandate Discarded","rejected",4],["800.100.206","Refund of an authorized payment requested by the customer","rejected",4],["800.100.207","Refund requested","rejected",4],["800.100.208","Direct debit not enabled for the specified account or bank","rejected",4],["800.100.402","cc/bank account holder not valid","rejected",4],["800.100.403","transaction declined (revocation of authorisation order)","rejected",4],["800.100.500","Card holder has advised his bank to stop this recurring payment","rejected",4],["800.100.501","Card holder has advised his bank to stop all recurring payments for this merchant","rejected",4],["800.700.100","transaction for the same session is currently being processed, please try again later.","rejected",4],["800.700.101","family name too long","rejected",4],["800.700.201","given name too long","rejected",4],["800.700.500","company name too long","rejected",4],["800.800.102","Invalid street","rejected",4],["800.800.202","Invalid zip","rejected",4],["800.800.302","Invalid city","rejected",4],["000.400.030","Transaction partially failed (please reverse manually due to failed automatic reversal)","rejected",5],["900.100.100","unexpected communication error with connector/acquirer","rejected",5],["900.100.200","error response from connector/acquirer","rejected",5],["900.100.201","error on the external gateway (e.g. on the part of the bank, acquirer,...)","rejected",5],["900.100.202","invalid transaction flow, the requested function is not applicable for the referenced transaction.","rejected",5],["900.100.203","error on the internal gateway","rejected",5],["900.100.204","Error during message parsing","rejected",5],["900.100.300","timeout, uncertain result","rejected",5],["900.100.301","Transaction timed out without response from connector/acquirer. It was reversed.","rejected",5],["900.100.310","Transaction timed out due to internal system misconfiguration. Request to acquirer has not been sent.","rejected",5],["900.100.400","timeout at connectors/acquirer side","rejected",5],["900.100.500","timeout at connectors/acquirer side (try later)","rejected",5],["900.100.600","connector/acquirer currently down","rejected",5],["900.100.700","error on the external service provider","rejected",5],["900.200.100","Message Sequence Number of Connector out of sync","rejected",5],["900.300.600","user session timeout","rejected",5],["900.400.100","unexpected communication error with external risk provider","rejected",5],["600.100.100","Unexpected Integrator Error (Request could not be processed)","rejected",6],["800.500.100","direct debit transaction declined for unknown reason","rejected",6],["800.500.110","Unable to process transaction - ran out of terminalIds - please contact acquirer","rejected",6],["800.600.100","transaction is being already processed","rejected",6],["800.800.400","Connector/acquirer system is under maintenance","rejected",6],["800.800.800","The payment system is currenty unavailable, please contact support in case this happens again.","rejected",6],["800.800.801","The payment system is currenty unter maintenance. Please apologize for the inconvenience this may cause. If you were not informed of this maintenance window in advance, contact your sales representative.","rejected",6],["999.999.888","UNDEFINED PLATFORM DATABASE ERROR","rejected",6],["999.999.999","UNDEFINED CONNECTOR/ACQUIRER ERROR","rejected",6],["100.395.101","Bank not supported for Giropay","rejected",7],["100.395.102","Account not enabled for Giropay e.g. test account","rejected",7],["100.395.501","Previously pending online transfer transaction timed out","rejected",7],["100.395.502","Acquirer/Bank reported timeout on online transfer transaction","rejected",7],["100.396.101","Cancelled by user","rejected",7],["100.396.102","Not confirmed by user","rejected",7],["100.396.103","Previously pending transaction timed out","rejected",7],["100.396.104","Uncertain status - probably cancelled by user","rejected",7],["100.396.106","User did not agree to payment method terms","rejected",7],["100.396.201","Cancelled by merchant","rejected",7],["100.397.101","Cancelled by user due to external update","rejected",7],["100.397.102","Rejected by connector/acquirer due to external update","rejected",7],["300.100.100","Transaction declined (additional customer authentication required)","rejected",8],["100.370.100","transaction declined","rejected",9],["100.370.110","transaction must be executed for German address","rejected",9],["100.370.111","system error( possible incorrect/missing input data)","rejected",9],["100.380.100","transaction declined","rejected",9],["100.380.101","transaction contains no risk management part","rejected",9],["100.380.110","transaction must be executed for German address","rejected",9],["100.380.201","no risk management process type specified","rejected",9],["100.380.305","no frontend information provided for asynchronous transaction","rejected",9],["100.380.306","no authentication data provided in risk management transaction","rejected",9],["100.380.401","User Authentication Failed","rejected",9],["100.380.501","risk management transaction timeout","rejected",9],["100.400.000","transaction declined (Wrong Address)","rejected",9],["100.400.001","transaction declined (Wrong Identification)","rejected",9],["100.400.002","transaction declined (Insufficient credibility score)","rejected",9],["100.400.005","transaction must be executed for German address","rejected",9],["100.400.007","System error ( possible incorrect/missing input data)","rejected",9],["100.400.020","transaction declined","rejected",9],["100.400.021","transaction declined for country","rejected",9],["100.400.030","transaction not authorized. Please check manually","rejected",9],["100.400.039","transaction declined for other error","rejected",9],["100.400.040","authorization failure","rejected",9],["100.400.041","transaction must be executed for German address","rejected",9],["100.400.042","transaction declined by SCHUFA (Insufficient credibility score)","rejected",9],["100.400.043","transaction declined because of missing obligatory parameter(s)","rejected",9],["100.400.044","transaction not authorized. Please check manually","rejected",9],["100.400.045","SCHUFA result not definite. Please check manually","rejected",9],["100.400.051","SCHUFA system error (possible incorrect/missing input data)","rejected",9],["100.400.060","authorization failure","rejected",9],["100.400.061","transaction declined (Insufficient credibility score)","rejected",9],["100.400.063","transaction declined because of missing obligatory parameter(s)","rejected",9],["100.400.064","transaction must be executed for Austrian, German or Swiss address","rejected",9],["100.400.065","result ambiguous. Please check manually","rejected",9],["100.400.071","system error (possible incorrect/missing input data)","rejected",9],["100.400.080","authorization failure","rejected",9],["100.400.081","transaction declined","rejected",9],["100.400.083","transaction declined because of missing obligatory parameter(s)","rejected",9],["100.400.084","transaction can not be executed for given country","rejected",9],["100.400.085","result ambiguous. Please check manually","rejected",9],["100.400.086","transaction declined (Wrong Address)","rejected",9],["100.400.087","transaction declined (Wrong Identification)","rejected",9],["100.400.091","system error (possible incorrect/missing input data)","rejected",9],["100.400.100","transaction declined - very bad rating","rejected",9],["100.400.120","authorization failure","rejected",9],["100.400.121","account blacklisted","rejected",9],["100.400.122","transaction must be executed for valid German account","rejected",9],["100.400.123","transaction declined because of missing obligatory parameter(s)","rejected",9],["100.400.130","system error (possible incorrect/missing input data)","rejected",9],["100.400.139","system error (possible incorrect/missing input data)","rejected",9],["100.400.140","transaction declined by GateKeeper","rejected",9],["100.400.141","Challenge by ReD Shield","rejected",9],["100.400.142","Deny by ReD Shield","rejected",9],["100.400.143","Noscore by ReD Shield","rejected",9],["100.400.144","ReD Shield data error","rejected",9],["100.400.145","ReD Shield connection error","rejected",9],["100.400.146","Line item error by ReD Shield","rejected",9],["100.400.147","Payment void and transaction denied by ReD Shield","rejected",9],["100.400.148","Payment void and transaction challenged by ReD Shield","rejected",9],["100.400.149","Payment void and data error by ReD Shield","rejected",9],["100.400.150","Payment void and connection error by ReD Shield","rejected",9],["100.400.151","Payment void and line item error by ReD Shield","rejected",9],["100.400.152","Payment void and error returned by ReD Shield","rejected",9],["100.400.241","Challenged by Threat Metrix","rejected",9],["100.400.242","Denied by Threat Metrix","rejected",9],["100.400.243","Invalid sessionId","rejected",9],["100.400.260","authorization failure","rejected",9],["100.400.300","abort checkout process","rejected",9],["100.400.301","reenter age/birthdate","rejected",9],["100.400.302","reenter address (packstation not allowed)","rejected",9],["100.400.303","reenter address","rejected",9],["100.400.304","invalid input data","rejected",9],["100.400.305","invalid foreign address","rejected",9],["100.400.306","delivery address error","rejected",9],["100.400.307","offer only secure methods of payment","rejected",9],["100.400.308","offer only secure methods of payment; possibly abort checkout","rejected",9],["100.400.309","confirm corrected address; if not confirmed, offer secure methods of payment only","rejected",9],["100.400.310","confirm bank account data; if not confirmed, offer secure methods of payment only","rejected",9],["100.400.311","transaction declined (format error)","rejected",9],["100.400.312","transaction declined (invalid configuration data)","rejected",9],["100.400.313","currency field is invalid or missing","rejected",9],["100.400.314","amount invalid or empty","rejected",9],["100.400.315","invalid or missing email address (probably invalid syntax)","rejected",9],["100.400.316","transaction declined (card missing)","rejected",9],["100.400.317","transaction declined (invalid card)","rejected",9],["100.400.318","invalid IP number","rejected",9],["100.400.319","transaction declined by risk system","rejected",9],["100.400.320","shopping cart data invalid or missing","rejected",9],["100.400.321","payment type invalid or missing","rejected",9],["100.400.322","encryption method invalid or missing","rejected",9],["100.400.323","certificate invalid or missing","rejected",9],["100.400.324","Error on the external risk system","rejected",9],["100.400.325","External risk system not available","rejected",9],["100.400.326","Risk bank account check unsuccessful","rejected",9],["100.400.327","Risk report unsuccessful","rejected",9],["100.400.328","Risk report unsuccessful (invalid data)","rejected",9],["100.800.100","request contains no street","rejected",10],["100.800.101","The combination of street1 and street2 must not exceed 201 characters.","rejected",10],["100.800.102","The combination of street1 and street2 must not contain only numbers.","rejected",10],["100.800.200","request contains no zip","rejected",10],["100.800.201","zip too long","rejected",10],["100.800.202","invalid zip","rejected",10],["100.800.300","request contains no city","rejected",10],["100.800.301","city too long","rejected",10],["100.800.302","invalid city","rejected",10],["100.800.400","invalid state/country combination","rejected",10],["100.800.401","state too long","rejected",10],["100.800.500","request contains no country","rejected",10],["100.800.501","invalid country","rejected",10],["800.400.100","AVS Check Failed","rejected",10],["800.400.101","Mismatch of AVS street value","rejected",10],["800.400.102","Mismatch of AVS street number","rejected",10],["800.400.103","Mismatch of AVS PO box value fatal","rejected",10],["800.400.104","Mismatch of AVS zip code value fatal","rejected",10],["800.400.105","Mismatch of AVS settings (AVSkip, AVIgnore, AVSRejectPolicy) value","rejected",10],["800.400.110","AVS Check Failed. Amount has still been reserved on the customer's card and will be released in a few business days. Please ensure the billing address is accurate before retrying the transaction.","rejected",10],["800.400.150","Implausible address data","rejected",10],["800.400.151","Implausible address state data","rejected",10],["100.390.101","purchase amount/currency mismatch","rejected",11],["100.390.102","PARes Validation failed","rejected",11],["100.390.103","PARes Validation failed - problem with signature","rejected",11],["100.390.104","XID mismatch","rejected",11],["100.390.105","Transaction rejected because of technical error in 3DSecure system","rejected",11],["100.390.106","Transaction rejected because of error in 3DSecure configuration","rejected",11],["100.390.107","Transaction rejected because cardholder authentication unavailable","rejected",11],["100.390.108","Transaction rejected because merchant not participating in 3DSecure program","rejected",11],["100.390.109","Transaction rejected because of VISA status 'U' or AMEX status 'N' or 'U' in 3DSecure program","rejected",11],["100.390.110","Cardholder Not Found - card number provided is not found in the ranges of the issuer","rejected",11],["100.390.111","Communication Error to Scheme Directory Server","rejected",11],["100.390.112","Technical Error in 3D system","rejected",11],["100.390.113","Unsupported User Device - Authentication not possible","rejected",11],["100.390.114","Not authenticated because the issuer is rejecting authentication","rejected",11],["100.390.115","Authentication failed due to invalid message format","rejected",11],["100.390.116","Access denied to the authentication system","rejected",11],["100.390.117","Authentication failed due to invalid data fields","rejected",11],["100.390.118","Authentication failed due to suspected fraud","rejected",11],["800.400.200","Invalid Payer Authentication in 3DSecure transaction","rejected",11],["100.100.701","suspecting fraud, this card may not be processed","rejected",12],["800.200.159","account or user is blacklisted (card stolen)","rejected",12],["800.200.160","account or user is blacklisted (card blocked)","rejected",12],["800.200.165","account or user is blacklisted (card lost)","rejected",12],["800.200.202","account or user is blacklisted (account closed)","rejected",12],["800.200.208","account or user is blacklisted (account blocked)","rejected",12],["800.200.220","account or user is blacklisted (fraudulent transaction)","rejected",12],["800.300.101","account or user is blacklisted","rejected",12],["800.300.102","country blacklisted","rejected",12],["800.300.200","email is blacklisted","rejected",12],["800.300.301","ip blacklisted","rejected",12],["800.300.302","ip is anonymous proxy","rejected",12],["800.300.401","bin blacklisted","rejected",12],["800.300.500","transaction temporary blacklisted (too many tries invalid CVV)","rejected",12],["800.300.501","transaction temporary blacklisted (too many tries invalid expire date)","rejected",12],["800.310.200","Account closed","rejected",12],["800.310.210","Account not found","rejected",12],["800.310.211","Account not found (BIN/issuer not participating)","rejected",12],["800.110.100","duplicate transaction","rejected",13],["800.120.100","Rejected by Throttling.","rejected",13],["800.120.101","maximum number of transactions per account already exceeded","rejected",13],["800.120.102","maximum number of transactions per ip already exceeded","rejected",13],["800.120.103","maximum number of transactions per email already exceeded","rejected",13],["800.120.200","maximum total volume of transactions already exceeded","rejected",13],["800.120.201","maximum total volume of transactions per account already exceeded","rejected",13],["800.120.202","maximum total volume of transactions per ip already exceeded","rejected",13],["800.120.203","maximum total volume of transactions per email already exceeded","rejected",13],["800.120.300","chargeback rate per bin exceeded","rejected",13],["800.120.401","maximum number of transactions or total volume for configured MIDs or CIs exceeded","rejected",13],["800.130.100","Transaction with same TransactionId already exists","rejected",13],["800.140.100","maximum number of registrations per mobile number exceeded","rejected",13],["800.140.101","maximum number of registrations per email address exceeded","rejected",13],["800.140.110","maximum number of registrations of mobile per credit card number exceeded","rejected",13],["800.140.111","maximum number of registrations of credit card number per mobile exceeded","rejected",13],["800.140.112","maximum number of registrations of email per credit card number exceeded","rejected",13],["800.140.113","maximum number of registrations of credit card number per email exceeded","rejected",13],["800.150.100","Account Holder does not match Customer Name","rejected",13],["800.160.100","Invalid payment data for configured Shopper Dispatching Type","rejected",13],["800.160.110","Invalid payment data for configured Payment Dispatching Type","rejected",13],["800.160.120","Invalid payment data for configured Recurring Transaction Dispatching Type","rejected",13],["800.160.130","Invalid payment data for configured TicketSize Dispatching Type","rejected",13],["500.100.201","Channel/Merchant is disabled (no processing possible)","rejected",14],["500.100.202","Channel/Merchant is new (no processing possible yet)","rejected",14],["500.100.203","Channel/Merchant is closed (no processing possible)","rejected",14],["500.100.301","Merchant-Connector is disabled (no processing possible)","rejected",14],["500.100.302","Merchant-Connector is new (no processing possible yet)","rejected",14],["500.100.303","Merchant-Connector is closed (no processing possible)","rejected",14],["500.100.304","Merchant-Connector is disabled at gateway (no processing possible)","rejected",14],["500.100.401","Connector is unavailable (no processing possible)","rejected",14],["500.100.402","Connector is new (no processing possible yet)","rejected",14],["500.100.403","Connector is unavailable (no processing possible)","rejected",14],["500.200.101","No target account configured for DD transaction","rejected",14],["600.200.100","invalid Payment Method","rejected",14],["600.200.200","Unsupported Payment Method","rejected",14],["600.200.201","Channel/Merchant not configured for this payment method","rejected",14],["600.200.202","Channel/Merchant not configured for this payment type","rejected",14],["600.200.300","invalid Payment Type","rejected",14],["600.200.310","invalid Payment Type for given Payment Method","rejected",14],["600.200.400","Unsupported Payment Type","rejected",14],["600.200.500","Invalid payment data. You are not configured for this currency or sub type (country or brand)","rejected",14],["600.200.501","Invalid payment data for Recurring transaction. Merchant or transaction data has wrong recurring configuration.","rejected",14],["600.200.600","invalid payment code (type or method)","rejected",14],["600.200.700","invalid payment mode (you are not configured for the requested transaction mode)","rejected",14],["600.200.800","invalid brand for given payment method and payment mode (you are not configured for the requested transaction mode)","rejected",14],["600.200.810","invalid return code provided","rejected",14],["600.300.101","Merchant key not found","rejected",14],["600.300.200","merchant source IP address not whitelisted","rejected",14],["600.300.210","merchant notificationUrl not whitelisted","rejected",14],["600.300.211","shopperResultUrl not whitelisted","rejected",14],["800.121.100","Channel not configured for given source type. Please contact your account manager.","rejected",14],["800.121.200","Secure Query is not enabled for this entity. Please contact your account manager.","rejected",14],["100.150.100","request contains no Account data and no registration id","rejected",15],["100.150.101","invalid format for specified registration id (must be uuid format)","rejected",15],["100.150.200","registration does not exist","rejected",15],["100.150.201","registration is not confirmed yet","rejected",15],["100.150.202","registration is already deregistered","rejected",15],["100.150.203","registration is not valid, probably initially rejected","rejected",15],["100.150.204","account registration reference pointed to no registration transaction","rejected",15],["100.150.205","referenced registration does not contain an account","rejected",15],["100.150.300","payment only allowed with valid initial registration","rejected",15],["100.350.100","referenced session is REJECTED (no action possible).","rejected",15],["100.350.101","referenced session is CLOSED (no action possible)","rejected",15],["100.350.200","undefined session state","rejected",15],["100.350.201","referencing a registration through reference id is not applicable for this payment type","rejected",15],["100.350.301","confirmation (CF) must be registered (RG) first","rejected",15],["100.350.302","session already confirmed (CF)","rejected",15],["100.350.303","cannot deregister (DR) unregistered account and/or customer","rejected",15],["100.350.310","cannot confirm (CF) session via XML","rejected",15],["100.350.311","cannot confirm (CF) on a registration passthrough channel","rejected",15],["100.350.312","cannot do passthrough on non-internal connector","rejected",15],["100.350.313","registration of this type has to provide confirmation url","rejected",15],["100.350.314","customer could not be notified of pin to confirm registration (channel)","rejected",15],["100.350.315","customer could not be notified of pin to confirm registration (sending failed)","rejected",15],["100.350.316","cannot extend the token (TE) on unregistered account","rejected",15],["100.350.400","no or invalid PIN (email/SMS/MicroDeposit authentication) entered","rejected",15],["100.350.500","unable to obtain personal (virtual) account - most likely no more accounts available","rejected",15],["100.350.601","registration is not allowed to reference another transaction","rejected",15],["100.350.602","Registration is not allowed for recurring payment migration","rejected",15],["100.250.100","job contains no execution information","rejected",16],["100.250.105","invalid or missing action type","rejected",16],["100.250.106","invalid or missing duration unit","rejected",16],["100.250.107","invalid or missing notice unit","rejected",16],["100.250.110","missing job execution","rejected",16],["100.250.111","missing job expression","rejected",16],["100.250.120","invalid execution parameters, combination does not conform to standard","rejected",16],["100.250.121","invalid execution parameters, hour must be between 0 and 23","rejected",16],["100.250.122","invalid execution parameters, minute and seconds must be between 0 and 59","rejected",16],["100.250.123","invalid execution parameters, Day of month must be between 1 and 31","rejected",16],["100.250.124","invalid execution parameters, month must be between 1 and 12","rejected",16],["100.250.125","invalid execution parameters, Day of week must be between 1 and 7","rejected",16],["100.250.250","Job tag missing","rejected",16],["100.360.201","unknown schedule type","rejected",16],["100.360.300","cannot schedule(SD) unscheduled job","rejected",16],["100.360.303","cannot deschedule(DS) unscheduled job","rejected",16],["100.360.400","schedule module not configured for LIVE transaction mode","rejected",16],["700.100.100","reference id not existing","rejected",17],["700.100.200","non matching reference amount","rejected",17],["700.100.300","invalid amount (probably too large)","rejected",17],["700.100.400","referenced payment method does not match with requested payment method","rejected",17],["700.100.500","referenced payment currency does not match with requested payment currency","rejected",17],["700.100.600","referenced mode does not match with requested payment mode","rejected",17],["700.100.700","referenced transaction is of inappropriate type","rejected",17],["700.100.701","referenced a DB transaction without explicitly providing an account. Not allowed to used referenced account.","rejected",17],["700.100.710","cross-linkage of two transaction-trees","rejected",17],["700.300.100","referenced tx can not be refunded, captured or reversed (invalid type)","rejected",17],["700.300.200","referenced tx was rejected","rejected",17],["700.300.300","referenced tx can not be refunded, captured or reversed (already refunded, captured or reversed)","rejected",17],["700.300.400","referenced tx can not be captured (cut off time reached)","rejected",17],["700.300.500","chargeback error (multiple chargebacks)","rejected",17],["700.300.600","referenced tx can not be refunded or reversed (was chargebacked)","rejected",17],["700.300.700","referenced tx can not be reversed (reversal not possible anymore)","rejected",17],["700.300.800","referenced tx can not be voided","rejected",17],["700.400.000","serious workflow error (call support)","rejected",17],["700.400.100","cannot capture (PA value exceeded, PA reverted or invalid workflow?)","rejected",17],["700.400.101","cannot capture (Not supported by authorization system)","rejected",17],["700.400.200","cannot refund (refund volume exceeded or tx reversed or invalid workflow?)","rejected",17],["700.400.300","cannot reverse (already refunded|reversed, invalid workflow or amount exceeded)","rejected",17],["700.400.400","cannot chargeback (already chargebacked or invalid workflow?)","rejected",17],["700.400.402","chargeback can only be generated internally by the payment system","rejected",17],["700.400.410","cannot reversal chargeback (chargeback is already reversaled or invalid workflow?)","rejected",17],["700.400.411","cannot reverse chargeback or invalid workflow (second chargeback)","rejected",17],["700.400.420","cannot reversal chargeback (no chargeback existing or invalid workflow?)","rejected",17],["700.400.510","capture needs at least one successful transaction of type (PA)","rejected",17],["700.400.520","refund needs at least one successful transaction of type (CP or DB or RB or RC)","rejected",17],["700.400.530","reversal needs at least one successful transaction of type (CP or DB or RB or PA)","rejected",17],["700.400.540","reconceile needs at least one successful transaction of type (CP or DB or RB)","rejected",17],["700.400.550","chargeback needs at least one successful transaction of type (CP or DB or RB)","rejected",17],["700.400.560","receipt needs at least one successful transaction of type (PA or CP or DB or RB)","rejected",17],["700.400.561","receipt on a registration needs a successfull registration in state 'OPEN'","rejected",17],["700.400.562","receipts are configured to be generated only internally by the payment system","rejected",17],["700.400.565","finalize needs at least one successful transaction of type (PA or DB)","rejected",17],["700.400.570","cannot reference a waiting/pending transaction","rejected",17],["700.400.580","cannot find transaction","rejected",17],["700.400.590","installment needs at least one successful transaction of type (DB or PA)","rejected",17],["700.400.600","finalize needs at least one successful transaction of type (IN, DB, PA or CD)","rejected",17],["700.400.700","initial and referencing channel-ids do not match","rejected",17],["700.450.001","cannot transfer money from one account to the same account","rejected",17],["700.500.001","referenced session contains too many transactions","rejected",17],["700.500.002","capture or preauthorization appears too late in referenced session","rejected",17],["700.500.003","test accounts not allowed in production","rejected",17],["700.500.004","cannot refer a transaction which contains deleted customer information","rejected",17],["100.300.101","invalid test mode (please use LIVE or INTEGRATOR_TEST or CONNECTOR_TEST)","rejected",18],["100.300.200","transaction id too long","rejected",18],["100.300.300","invalid reference id","rejected",18],["100.300.400","missing or invalid channel id","rejected",18],["100.300.401","missing or invalid sender id","rejected",18],["100.300.402","missing or invalid version","rejected",18],["100.300.501","invalid response id","rejected",18],["100.300.600","invalid or missing user login","rejected",18],["100.300.601","invalid or missing user pwd","rejected",18],["100.300.700","invalid relevance","rejected",18],["100.300.701","invalid relevance for given payment type","rejected",18],["100.370.101","responseUrl not set in Transaction/Frontend","rejected",18],["100.370.102","malformed responseUrl in Transaction/Frontend","rejected",18],["100.370.121","no or unknown ECI Type defined in Authentication","rejected",18],["100.370.122","parameter with null key provided in 3DSecure Authentication","rejected",18],["100.370.123","no or unknown verification type defined in 3DSecure Authentication","rejected",18],["100.370.124","unknown parameter key in 3DSecure Authentication","rejected",18],["100.370.125","Invalid 3DSecure Verification_ID. Must have Base64 encoding a Length of 28 digits","rejected",18],["100.370.131","no or unknown authentication type defined in Transaction/Authentication@type","rejected",18],["100.370.132","no result indicator defined Transaction/Authentication/resultIndicator","rejected",18],["100.500.101","payment method invalid","rejected",18],["100.500.201","payment type invalid","rejected",18],["100.500.301","invalid due date","rejected",18],["100.500.302","invalid mandate date of signature","rejected",18],["100.500.303","invalid mandate id","rejected",18],["100.500.304","invalid mandate external id","rejected",18],["100.600.500","usage field too long","rejected",18],["100.900.500","invalid recurrence mode","rejected",18],["200.100.101","invalid Request Message. No valid XML. XML must be url-encoded! maybe it contains a not encoded ampersand or something similar.","rejected",18],["200.100.102","invalid Request. XML load missing (XML string must be sent within parameter 'load')","rejected",18],["200.100.103","invalid Request Message. The request contains structural errors","rejected",18],["200.100.150","transaction of multirequest not processed because of subsequent problems","rejected",18],["200.100.151","multi-request is allowed with a maximum of 10 transactions only","rejected",18],["200.100.199","Wrong Web Interface / URL used. Please check out the Tech Quick Start Doc Chapter 3.","rejected",18],["200.100.201","invalid Request/Transaction tag (not present or [partially] empty)","rejected",18],["200.100.300","invalid Request/Transaction/Payment tag (no or invalid code specified)","rejected",18],["200.100.301","invalid Request/Transaction/Payment tag (not present or [partially] empty)","rejected",18],["200.100.302","invalid Request/Transaction/Payment/Presentation tag (not present or [partially] empty)","rejected",18],["200.100.401","invalid Request/Transaction/Account tag (not present or [partially] empty)","rejected",18],["200.100.402","invalid Request/Transaction/Account(Customer, Relevance) tag (one of Account/Customer/Relevance must be present)","rejected",18],["200.100.403","invalid Request/Transaction/Analysis tag (Criterions must have a name and value)","rejected",18],["200.100.404","invalid Request/Transaction/Account (must not be present)","rejected",18],["200.100.501","invalid or missing customer","rejected",18],["200.100.502","invalid Request/Transaction/Customer/Name tag (not present or [partially] empty)","rejected",18],["200.100.503","invalid Request/Transaction/Customer/Contact tag (not present or [partially] empty)","rejected",18],["200.100.504","invalid Request/Transaction/Customer/Address tag (not present or [partially] empty)","rejected",18],["200.100.601","invalid Request/Transaction/(ApplePay|GooglePay) tag (not present or [partially] empty)","rejected",18],["200.100.602","invalid Request/Transaction/(ApplePay|GooglePay)/PaymentToken tag (not present or [partially] empty)","rejected",18],["200.100.603","invalid Request/Transaction/(ApplePay|GooglePay)/PaymentToken tag (decryption error)","rejected",18],["200.200.106","duplicate transaction. Please verify that the UUID is unique","rejected",18],["200.300.403","Invalid HTTP method","rejected",18],["200.300.404","invalid or missing parameter","rejected",18],["200.300.405","Duplicate entity","rejected",18],["200.300.406","Entity not found","rejected",18],["200.300.407","Entity not specific enough","rejected",18],["800.900.100","sender authorization failed ","rejected",18],["800.900.101","invalid email address (probably invalid syntax)","rejected",18],["800.900.200","invalid phone number (has to start with a digit or a '+', at least 7 and max 25 chars long)","rejected",18],["800.900.201","unknown channel","rejected",18],["800.900.300","invalid authentication information","rejected",18],["800.900.301","user authorization failed, user has no sufficient rights to process transaction","rejected",18],["800.900.302","Authorization failed","rejected",18],["800.900.303","No token created","rejected",18],["800.900.399","Secure Registration Problem","rejected",18],["800.900.401","Invalid IP number","rejected",18],["800.900.450","Invalid birthdate","rejected",18],["100.700.100","customer.surname may not be null","rejected",19],["100.700.101","customer.surname length must be between 0 and 50","rejected",19],["100.700.200","customer.givenName may not be null","rejected",19],["100.700.201","customer.givenName length must be between 0 and 50","rejected",19],["100.700.300","invalid salutation","rejected",19],["100.700.400","invalid title","rejected",19],["100.700.500","company name too long","rejected",19],["100.700.800","identity contains no or invalid 'paper'","rejected",19],["100.700.801","identity contains no or invalid identification value","rejected",19],["100.700.802","identification value too long","rejected",19],["100.700.810","specify at least one identity","rejected",19],["100.900.100","request contains no email address","rejected",19],["100.900.101","invalid email address (probably invalid syntax)","rejected",19],["100.900.105","email address too long (max 50 chars)","rejected",19],["100.900.200","invalid phone number (has to start with a digit or a '+', at least 7 and max 25 chars long)","rejected",19],["100.900.300","invalid mobile phone number (has to start with a digit or a '+', at least 7 and max 25 chars long)","rejected",19],["100.900.301","mobile phone number mandatory","rejected",19],["100.900.400","request contains no ip number","rejected",19],["100.900.401","invalid ip number","rejected",19],["100.900.450","invalid birthdate","rejected",19],["100.100.100","request contains no creditcard, bank account number or bank name","rejected",20],["100.100.101","invalid creditcard, bank account number or bank name","rejected",20],["100.100.104","invalid unique id / root unique id","rejected",20],["100.100.200","request contains no month","rejected",20],["100.100.201","invalid month","rejected",20],["100.100.300","request contains no year","rejected",20],["100.100.301","invalid year","rejected",20],["100.100.303","card expired","rejected",20],["100.100.304","card not yet valid","rejected",20],["100.100.305","invalid expiration date format","rejected",20],["100.100.400","request contains no cc/bank account holder","rejected",20],["100.100.401","cc/bank account holder too short or too long","rejected",20],["100.100.402","cc/bank account holder not valid","rejected",20],["100.100.500","request contains no credit card brand","rejected",20],["100.100.501","invalid credit card brand","rejected",20],["100.100.600","empty CVV for VISA,MASTER, AMEX not allowed","rejected",20],["100.100.601","invalid CVV/brand combination","rejected",20],["100.100.650","empty CreditCardIssueNumber for MAESTRO not allowed","rejected",20],["100.100.651","invalid CreditCardIssueNumber","rejected",20],["100.100.700","invalid cc number/brand combination","rejected",20],["100.200.100","bank account contains no or invalid country","rejected",20],["100.200.103","bank account has invalid bankcode/name account number combination","rejected",20],["100.200.104","bank account has invalid acccount number format","rejected",20],["100.200.200","bank account needs to be registered and confirmed first. Country is mandate based.","rejected",20],["100.210.101","virtual account contains no or invalid Id","rejected",20],["100.210.102","virtual account contains no or invalid brand","rejected",20],["100.211.101","user account contains no or invalid Id","rejected",20],["100.211.102","user account contains no or invalid brand","rejected",20],["100.211.103","no password defined for user account","rejected",20],["100.211.104","password does not meet safety requirements (needs 8 digits at least and must contain letters and numbers)","rejected",20],["100.211.105","wallet id has to be a valid email address","rejected",20],["100.211.106","voucher ids have 32 digits always","rejected",20],["100.212.101","wallet account registration must not have an initial balance","rejected",20],["100.212.102","wallet account contains no or invalid brand","rejected",20],["100.212.103","wallet account payment transaction needs to reference a registration","rejected",20],["100.550.300","request contains no amount or too low amount","rejected",21],["100.550.301","amount too large","rejected",21],["100.550.303","amount format invalid (only two decimals allowed).","rejected",21],["100.550.310","amount exceeds limit for the registered account.","rejected",21],["100.550.311","exceeding account balance","rejected",21],["100.550.312","Amount is outside allowed ticket size boundaries","rejected",21],["100.550.400","request contains no currency","rejected",21],["100.550.401","invalid currency","rejected",21],["100.550.601","risk amount too large","rejected",21],["100.550.603","risk amount format invalid (only two decimals allowed)","rejected",21],["100.550.605","risk amount is smaller than amount (it must be equal or bigger then amount)","rejected",21],["100.550.701","amounts not matched","rejected",21],["100.550.702","currencies not matched","rejected",21],["000.100.200","Reason not Specified","Chargeback",22],["000.100.201","Account or Bank Details Incorrect","Chargeback",22],["000.100.202","Account Closed","Chargeback",22],["000.100.203","Insufficient Funds","Chargeback",22],["000.100.204","Mandate not Valid","Chargeback",22],["000.100.205","Mandate Cancelled","Chargeback",22],["000.100.206","Revocation or Dispute","Chargeback",22],["000.100.207","Cancellation in Clearing Network","Chargeback",22],["000.100.208","Account Blocked","Chargeback",22],["000.100.209","Account does not exist","Chargeback",22],["000.100.210","Invalid Amount","Chargeback",22],["000.100.211","Transaction succeeded (amount of transaction is smaller then amount of pre-authorization)","Chargeback",22],["000.100.212","Transaction succeeded (amount of transaction is greater then amount of pre-authorization)","Chargeback",22],["000.100.220","Fraudulent Transaction","Chargeback",22],["000.100.221","Merchandise Not Received","Chargeback",22],["000.100.222","Transaction Not Recognized By Cardholder","Chargeback",22],["000.100.223","Service Not Rendered","Chargeback",22],["000.100.224","Duplicate Processing","Chargeback",22],["000.100.225","Credit Not Processed","Chargeback",22],["000.100.226","Cannot be settled","Chargeback",22],["000.100.227","Configuration Issue","Chargeback",22],["000.100.228","Temporary Communication Error - Retry","Chargeback",22],["000.100.229","Incorrect Instructions","Chargeback",22],["000.100.230","Unauthorised Charge","Chargeback",22],["000.100.231","Late Representment","Chargeback",22],["000.100.232","Liability Shift","Chargeback",22],["000.100.233","Authorization-Related Chargeback","Chargeback",22],["000.100.234","Non receipt of merchandise","Chargeback",22],["000.100.299","Unspecified (Technical)","Chargeback",22]]}</script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KW=/^(import|from|export|default|const|let|var|await|async|function|return|if|else|try|catch|new|type|true|false|null|undefined|typeof|ext)$/;
+function hl(src,lang){
+  let re;
+  if(lang==='xml') re=/(<!--[\s\S]*?-->)|("[^"]*")|(<\/?[\w:.-]+)|(\/?>)/g;
+  else if(lang==='sh') re=/(#[^\n]*)|('[^']*'|"[^"]*")|(\b(?:cd|npm|yarn|pnpm|pod|git|npx)\b)|(&&)/g;
+  else re=/(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|('(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*"|`(?:\\.|[^`\\])*`)|(\b[A-Za-z_$][\w$]*\b)|(\b\d[\d._]*\b)/g;
+  let out='',last=0,m;
+  while((m=re.exec(src))){
+    out+=esc(src.slice(last,m.index));last=re.lastIndex;const t=m[0];
+    if(m[1]) out+='<span class="t-c">'+esc(t)+'</span>';
+    else if(m[2]) out+='<span class="t-s">'+esc(t)+'</span>';
+    else if(m[3]){
+      if(lang==='xml'||lang==='sh') out+='<span class="t-k">'+esc(t)+'</span>';
+      else if(KW.test(t)) out+='<span class="t-k">'+t+'</span>';
+      else if(/^[A-Z]/.test(t)) out+='<span class="t-t">'+t+'</span>';
+      else if(src[last]==='(') out+='<span class="t-f">'+t+'</span>';
+      else out+=t;
+    } else out+=(lang==='xml'||lang==='sh')?'<span class="t-k">'+esc(t)+'</span>':'<span class="t-n">'+t+'</span>';
+  }
+  return out+esc(src.slice(last));
+}
+const LBL={ts:'TypeScript',tsx:'TSX',js:'JavaScript',sh:'Terminal',xml:'XML',gradle:'Gradle'};
+$$('pre[data-lang]').forEach(p=>{
+  const lang=p.dataset.lang,raw=p.textContent,file=p.dataset.file;
+  const box=document.createElement('div');box.className='cb';
+  box.innerHTML='<div class="cb-h"><span class="dots"><i></i><i></i><i></i></span><span class="fn"></span><button type="button" class="cp"><svg width="14" height="14"><use href="#i-copy"/></svg><span>Copy</span></button></div><pre><code></code></pre>';
+  box.querySelector('.fn').textContent=file||LBL[lang]||lang;
+  box.querySelector('code').innerHTML=hl(raw,lang==='gradle'?'ts':lang);
+  box.querySelector('.cp').dataset.copy=raw;
+  p.replaceWith(box);
+});
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-copy]');if(!b)return;
+  const lab=b.querySelector('span');const set=t=>{if(lab)lab.textContent=t;else b.setAttribute('aria-label',t)};
+  const u=b.querySelector('use');try{await navigator.clipboard.writeText(b.dataset.copy);set('Copied');b.style.color='#45d38a';u&&u.setAttribute('href','#i-check');}
+  catch(_){const c=b.closest('.cb,.inst').querySelector('code');const r=document.createRange();r.selectNodeContents(c);const s=getSelection();s.removeAllRanges();s.addRange(r);set('Selected');}
+  setTimeout(()=>{set(lab?'Copy':'Copy install command');b.style.color='';u&&u.setAttribute('href','#i-copy');},1500);
+});
+$$('.seg').forEach(t=>t.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  t.querySelectorAll('button').forEach(x=>{const on=x===b;x.setAttribute('aria-selected',on);document.getElementById(x.dataset.pane).hidden=!on;});
+}));
+// brands + networks
+const brands=['AFFIRM','AIRPLUS','ALIA','AMEX','APPLEPAY','ARGENCARD','AXP','BCMC','CABAL','CABALDEBIT','CARNET','CARTEBANCAIRE','CARTEBLEUE','CENCOSUD','DANKORT','DINERS','DISCOVER','ELO','FACILYPAY_3X','GOOGLEPAY','HEB_GIFT_CARD','HIPERCARD','JCB','MADA','MAESTRO','MASTER','MASTERDEBIT','MEEZA','NARANJA','NATIVA','SCHEELS','SERVIRED','SISTEMACLAVE','STAPLES','TARJETASHOPPING','TCARD','TCARDDEBIT','VISA','VISADEBIT','VISAELECTRON','VPAY'];
+const pop=['VISA','MASTER','MADA','AMEX','MEEZA'];
+$('#brandChips').innerHTML=[...pop,...brands.filter(b=>!pop.includes(b))].map(b=>'<code class="'+(pop.includes(b)?'pop':'')+'">'+b+'</code>').join('');
+const nets=[['Visa','8.0','Global'],['MasterCard','8.0','Global'],['AmEx','8.0','Global'],['Discover','9.0','Global'],['PrivateLabel','9.0','—'],['ChinaUnionPay','9.2','China'],['Interac','9.2','Canada'],['JCB','10.1','Japan'],['Suica','10.1','Japan (transit)'],['iD','10.3','Japan'],['QUICPay','10.3','Japan'],['CartesBancaires','11.2','France'],['Maestro','12.0','Europe'],['Electron','12.0','Global'],['VPay','12.0','Europe'],['Eftpos','12.0','Australia'],['mada','12.1.1','Saudi Arabia'],['Elo','12.1.1','Brazil'],['Barcode','14.0','—'],['Girocard','14.0','Germany'],['Mir','14.5','Russia'],['WAON','15.0','Japan'],['Nanaco','15.0','Japan'],['Dankort','15.1','Denmark'],['Bancontact','16.0','Belgium'],['PostFinance','16.4','Switzerland'],['PagoBancomat','17.0','Italy'],['Tmoney','17.0','South Korea'],['Meeza','17.4','Egypt'],['NAPAS','17.5','Vietnam'],['BankAxept','17.5','Norway'],['Himyan','18.4','—'],['Jaywan','18.4','UAE'],['MyDebit','26.0','Malaysia'],['Conecs','26.2','France']];
+$('#netRows').innerHTML=nets.map(n=>'<tr><td><code>'+n[0]+'</code></td><td style="text-align:right;white-space:nowrap;font-family:Geist Mono,monospace;font-size:13px">'+n[1]+'</td><td>'+n[2]+'</td></tr>').join('');
+// lookup
+let data={groups:[],codes:[]};
+try{data=JSON.parse($('#codes').textContent);}catch(_){}
+const nice=g=>g.replace(/([A-Z0-9]+)/g,' $1').replace(/^./,c=>c.toUpperCase()).replace('3 Dsecure','3-D Secure').replace('Asynchonous','Asynchronous');
+const q=$('#q'),res=$('#res');
+$('#quick').innerHTML=['000.000.000','000.200.000','800.100.151','100.396.101','expired','insufficient'].map(v=>'<button type="button">'+v+'</button>').join('');
+$('#quick').addEventListener('click',e=>{const b=e.target.closest('button');if(b){q.value=b.textContent;run();}});
+function run(){
+  const v=q.value.trim().toLowerCase();
+  if(!v){res.innerHTML='<div class="muted">Type a code such as 000.000.000, or a word like “expired”.</div>';return;}
+  const hits=data.codes.filter(c=>c[0].includes(v)||c[1].toLowerCase().includes(v)).slice(0,40);
+  if(!hits.length){res.innerHTML='<div class="row"><code>'+esc(q.value.trim())+'</code><div>This status code is invalid<small>Returned for any code not in the table</small></div><span class="pill s-error">error</span></div>';return;}
+  res.innerHTML=hits.map(c=>'<div class="row"><code>'+esc(c[0])+'</code><div>'+esc(c[1])+'<small>'+esc(nice(data.groups[c[3]]||''))+'</small></div><span class="pill s-'+esc(c[2])+'">'+esc(c[2])+'</span></div>').join('')+(hits.length===40?'<div class="muted">First 40 matches — refine your search.</div>':'');
+}
+q.addEventListener('input',run);run();
+// toc + scrollspy
+const secs=$$('article section[id]');
+$('#toc').innerHTML=secs.map(s=>'<a href="#'+s.id+'">'+esc(s.querySelector('h2').firstChild.textContent)+'</a>').join('');
+const navs=$$('.nav a,#toc a');
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)navs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-15% 0px -75% 0px'});
+secs.forEach(s=>spy.observe(s));
+// mobile nav
+const nav=$('#nav'),menu=$('#menu');
+menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}});
+// command palette
+const pal=$('#pal'),pq=$('#pq'),pl=$('#pl');
+const items=secs.map(s=>({id:s.id,t:s.querySelector('h2').firstChild.textContent,g:s.querySelector('.crumb')?.textContent||'',x:s.textContent.toLowerCase()}));
+let sel=0,shown=[];
+function draw(){
+  const v=pq.value.trim().toLowerCase();
+  shown=v?items.filter(i=>i.t.toLowerCase().includes(v)||i.x.includes(v)):items;
+  sel=Math.min(sel,Math.max(0,shown.length-1));
+  pl.innerHTML=shown.length?shown.map((i,n)=>'<li><a href="#'+i.id+'" class="'+(n===sel?'sel':'')+'">'+esc(i.t)+'<small>'+esc(i.g)+'</small></a></li>').join(''):'<li class="muted" style="padding:12px">No matching sections</li>';
+}
+function openPal(){try{pal.showModal()}catch(_){pal.setAttribute('open','')}pq.value='';sel=0;draw();pq.focus();}
+$('#openSearch').addEventListener('click',openPal);
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openPal();}else if(e.key==='/'&&!/input|textarea/i.test(document.activeElement.tagName)&&!pal.open){e.preventDefault();openPal();}});
+pq.addEventListener('input',()=>{sel=0;draw()});
+pq.addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'){e.preventDefault();sel=Math.min(sel+1,shown.length-1);draw();}
+  else if(e.key==='ArrowUp'){e.preventDefault();sel=Math.max(sel-1,0);draw();}
+  else if(e.key==='Enter'&&shown[sel]){e.preventDefault();pal.close();location.hash=shown[sel].id;}
+});
+pl.addEventListener('click',e=>{if(e.target.closest('a'))pal.close()});
+pal.addEventListener('click',e=>{if(e.target===pal)pal.close()});
+}
+</script>
+</body>
+</html>
